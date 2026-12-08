@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>راهنمای کاروان | عراق</title>
+  <meta name="description" content="راهنمای دیجیتال مدیران کاروان در عراق – ستادها، درمانگاه‌ها، شماره‌های تماس">
+  <meta name="theme-color" content="#FAF6EE">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="کاروان عراق">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="app-icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="fonts/fonts.css">
+
+  <style>
+    /* ══════════════════════════════════════════
+       طرح «معنوی و سنتی» — رنگ‌ها و اندازه‌ها
+       همه کنتراست‌ها ≥ ۴٫۵ (بیشترشان ≥ ۶) در هر دو حالت
+    ══════════════════════════════════════════ */
+    :root {
+      --bg:        #FAF6EE;
+      --surface:   #F3ECDD;
+      --card:      #FFFFFF;
+      --card2:     #F7F0E2;
+      --gold:      #0E5A44;   /* رنگ اصلی (سبز زمردی) — نام قدیمی برای سازگاری */
+      --gold-l:    #147358;
+      --gold-dim:  rgba(14,90,68,0.10);
+      --gold-dim2: rgba(14,90,68,0.05);
+      --pri-ink:   #0E5A44;   /* رنگ اصلی برای نوشته */
+      --brass:     #8C6418;   /* طلایی برای نوشته */
+      --brass-l:   #C9A24B;   /* طلایی تزئینی (خط و قاب) */
+      --hdr-bg:    #0E5A44;
+      --hdr-ink:   #FFF8E6;
+      --emerald-l: #0E5A44;
+      --ruby:      #B3261E;
+      --ruby-l:    #B3261E;
+      --blue-l:    #1C5C9E;
+      --green-wa:  #128C4A;
+      --c-hq:#0E5A44; --c-clinic:#B3261E; --c-consulate:#3B4592; --c-hotel:#7E5610; --c-ins:#1C5C9E; --c-transport:#944A04; --c-restaurant:#944A04; --c-parking:#17609E; --c-other:#55636B; --c-ziyarat:#00695C;
+      --rgb-hq:14,90,68; --rgb-clinic:179,38,30; --rgb-consulate:59,69,146; --rgb-hotel:126,86,16; --rgb-ins:28,92,158; --rgb-transport:148,74,4; --rgb-restaurant:148,74,4; --rgb-parking:23,96,158; --rgb-other:85,99,107; --rgb-ziyarat:0,105,92;
+      --i-hq:var(--c-hq); --i-clinic:var(--c-clinic); --i-consulate:var(--c-consulate); --i-hotel:var(--c-hotel); --i-ins:var(--c-ins); --i-transport:var(--c-transport); --i-restaurant:var(--c-restaurant); --i-parking:var(--c-parking); --i-other:var(--c-other); --i-ziyarat:var(--c-ziyarat);
+      --text:      #2A2116;
+      --muted:     #5E4F3A;
+      --dim:       #75664D;
+      --border:    #ECE5D5;
+      --border-s:  #E0D6C1;
+      --shadow:    0 1px 2px rgba(90,64,20,0.05);
+      --seg:       rgba(120,96,48,0.09);
+      --hdr-glass: rgba(250,246,238,0.88);
+      --r:         18px;
+      --r-sm:      12px;
+      --font:      'Vazirmatn', sans-serif;
+      --pat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23C9A24B' stroke-opacity='.30' stroke-width='1'%3E%3Cpath d='M24 4l6 14 14 6-14 6-6 14-6-14-14-6 14-6z'/%3E%3Crect x='14' y='14' width='20' height='20' transform='rotate(45 24 24)'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    [data-theme="dark"] {
+      --bg:        #14110C;
+      --surface:   #1E1A13;
+      --card:      #1E1A13;
+      --card2:     #2A241A;
+      --gold:      #147358;
+      --gold-l:    #1A8566;
+      --gold-dim:  rgba(26,133,102,0.16);
+      --gold-dim2: rgba(26,133,102,0.08);
+      --pri-ink:   #8AB9AC;
+      --brass:     #E2C27A;
+      --brass-l:   #C9A24B;
+      --hdr-bg:    #0B3B2D;
+      --emerald-l: #8AB9AC;
+      --ruby-l:    #DB9690;
+      --blue-l:    #90B2CF;
+      --green-wa:  #4CC38A;
+      --c-hq:#147358; --c-clinic:#B72D22; --c-consulate:#4450A6; --c-hotel:#8A6012; --c-ins:#21649F; --c-transport:#9C5208; --c-restaurant:#9C5208; --c-parking:#1B66A3; --c-other:#5D6B73; --c-ziyarat:#00796B;
+      --rgb-hq:20,115,88; --rgb-clinic:183,45,34; --rgb-consulate:68,80,166; --rgb-hotel:138,96,18; --rgb-ins:33,100,159; --rgb-transport:156,82,8; --rgb-restaurant:156,82,8; --rgb-parking:27,102,163; --rgb-other:93,107,115; --rgb-ziyarat:0,121,107;
+      --i-hq:#8AB9AC; --i-clinic:#DB9690; --i-consulate:#A2A8D2; --i-hotel:#C4B088; --i-ins:#90B2CF; --i-transport:#CEA884; --i-restaurant:#CEA884; --i-parking:#8DB2D1; --i-other:#AEB5B9; --i-ziyarat:#80BCB5;
+      --text:      #F4EBDA;
+      --muted:     #C2B293;
+      --dim:       #A39375;
+      --border:    #342C1F;
+      --border-s:  #43392A;
+      --shadow:    0 1px 2px rgba(0,0,0,0.3);
+      --seg:       rgba(255,240,210,0.07);
+      --hdr-glass: rgba(20,17,12,0.88);
+      --pat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23C9A24B' stroke-opacity='.16' stroke-width='1'%3E%3Cpath d='M24 4l6 14 14 6-14 6-6 14-6-14-14-6 14-6z'/%3E%3Crect x='14' y='14' width='20' height='20' transform='rotate(45 24 24)'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    button,input,select,textarea{font-family:var(--font)}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:var(--font);
+      background:var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      overflow-x:hidden;
+      line-height:1.7;
+    }
+    body::before{
+      content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+      background-image:var(--pat);background-size:96px 96px;opacity:.55;
+    }
+    :focus-visible{outline:3px solid var(--brass-l);outline-offset:2px}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+    .app-wrapper{
+      position:relative;z-index:1;
+      max-width:480px;margin:0 auto;
+      min-height:100vh;display:flex;flex-direction:column;
+    }
+
+    /* ── HEADER ── */
+    .header{
+      position:sticky;top:0;z-index:100;
+      background:var(--hdr-glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+      color:var(--text);border-bottom:1px solid var(--border);
+    }
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px}
+    .header-brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+    .brand-icon{
+      width:40px;height:40px;border-radius:12px;flex-shrink:0;
+      background:var(--app-icon,url(app-icon-192.png)) center/cover,#0B3B2D;
+      box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--brass-l);font-size:0;color:transparent;
+    }
+    .brand-text{min-width:0}
+    .brand-text h1{font-size:calc(17px * var(--fs,1));font-weight:900;color:var(--text);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .brand-text p{font-size:calc(11.5px * var(--fs,1));color:var(--muted);font-weight:500;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .header-actions{display:flex;gap:6px;align-items:center;flex-shrink:0}
+    .icon-btn{
+      width:42px;height:42px;border:1px solid var(--border-s);
+      border-radius:12px;background:var(--card);color:var(--muted);font-family:var(--font);font-weight:800;
+      cursor:pointer;display:flex;align-items:center;justify-content:center;
+      font-size:calc(14px * var(--fs,1));transition:background .15s;
+    }
+    .icon-btn:active{background:var(--card2)}
+    .icon-btn .ico{width:20px;height:20px}
+    .ico{flex-shrink:0}
+    .hajj-logo{
+      width:42px;height:42px;border-radius:12px;object-fit:contain;
+      background:#FFF8E6;border:1px solid var(--border-s);padding:5px;flex-shrink:0;
+    }
+
+    /* ── SEARCH ── */
+    .search-wrap{padding:12px 14px 0}
+    .search-box{
+      display:flex;align-items:center;gap:9px;min-height:50px;
+      background:var(--card);border:1px solid var(--border-s);
+      border-radius:var(--r-sm);padding:0 14px;
+      box-shadow:var(--shadow);transition:border-color .2s;
+    }
+    .search-box:focus-within{border-color:var(--gold)}
+    .search-ico{font-size:calc(16px * var(--fs,1));color:var(--dim);flex-shrink:0}
+    .search-box input{
+      flex:1;border:none;background:transparent;min-width:0;
+      font-family:var(--font);font-size:calc(14px * var(--fs,1));color:var(--text);
+      outline:none;direction:rtl;
+    }
+    .search-box input::placeholder{color:var(--dim)}
+    .search-clear{
+      background:none;border:none;cursor:pointer;width:36px;height:36px;
+      font-size:calc(14px * var(--fs,1));color:var(--dim);padding:0;display:none;
+    }
+    .search-clear.show{display:block}
+    .search-results{
+      display:none;margin:10px 14px 0;
+      background:var(--card);border:1px solid var(--border-s);
+      border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);
+    }
+    .search-results.show{display:block}
+    .sr-header{
+      padding:8px 14px;font-size:calc(12px * var(--fs,1));color:var(--brass);font-weight:800;
+      border-bottom:1px solid var(--border);background:var(--card2);
+    }
+    .sr-empty{padding:16px;text-align:center;font-size:calc(13px * var(--fs,1));color:var(--dim)}
+
+    /* ── INSTALL BANNER ── */
+    .install-banner{
+      display:none;margin:12px 14px 0;
+      background:var(--card);border:1px solid var(--brass-l);border-radius:var(--r-sm);
+      padding:10px 12px;align-items:center;gap:11px;box-shadow:var(--shadow);
+    }
+    .install-banner.show{display:flex}
+    .install-text{flex:1;font-size:calc(12px * var(--fs,1));color:var(--muted);line-height:1.6}
+    .install-text strong{display:block;font-size:calc(13.5px * var(--fs,1));color:var(--pri-ink);margin-bottom:1px}
+    .install-btn{
+      min-height:44px;padding:0 18px;background:var(--gold);color:#FFF;
+      border:none;border-radius:10px;font-family:var(--font);
+      font-size:calc(13px * var(--fs,1));font-weight:800;cursor:pointer;flex-shrink:0;
+    }
+
+    /* ── SECTION LABEL (مثلاً «برای همه شهرها») ── */
+    .sec-lbl{display:flex;align-items:center;gap:10px;margin:22px 4px 10px;color:var(--brass);
+      font-size:calc(12.5px * var(--fs,1));font-weight:800;justify-content:center}
+    .sec-lbl::before,.sec-lbl::after{content:'';flex:1;height:1px}
+    .sec-lbl::before{background:linear-gradient(270deg,var(--brass-l),transparent)}
+    .sec-lbl::after{background:linear-gradient(90deg,var(--brass-l),transparent)}
+
+    /* ── GLOBAL CARDS (insurance + transport) ── */
+    .global-row{display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+    .global-ins{
+      --accent:var(--c-ins);--accent-rgb:var(--rgb-ins);--accent-ink:var(--i-ins);
+      background:var(--card);border:1px solid var(--border);border-top:3px solid var(--accent);
+      border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);
+    }
+    .global-ins.k-transport{--accent:var(--c-transport);--accent-rgb:var(--rgb-transport);--accent-ink:var(--i-transport)}
+    .global-ins-head{
+      display:flex;align-items:center;gap:10px;padding:10px 14px;
+      border-bottom:1px solid var(--border);background:linear-gradient(0deg,transparent,var(--card2));
+    }
+    .global-ins-ico{
+      width:36px;height:36px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+      font-size:calc(17px * var(--fs,1));background:rgba(var(--accent-rgb),.12);
+      box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--brass-l);
+    }
+    .global-ins-ico.has-logo{width:46px;height:38px;border-radius:0;background:none;box-shadow:none}
+    .global-ins-ico.has-logo img{width:100%;height:100%;object-fit:contain;display:block}
+    .global-ins-title{font-size:calc(14px * var(--fs,1));font-weight:900;color:var(--accent-ink);line-height:1.5;flex:1}
+
+    /* ── TABS ── */
+    .tabs-wrap{
+      position:sticky;top:62px;z-index:90;
+      padding:10px 14px;margin-top:4px;background:var(--bg);
+    }
+    .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab{
+      flex:1 0 auto;min-height:46px;padding:6px 14px;border:1px solid var(--border-s);border-radius:12px;
+      background:var(--card);color:var(--muted);
+      font-family:var(--font);font-size:calc(13.5px * var(--fs,1));font-weight:800;
+      cursor:pointer;transition:background .2s,color .2s;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;gap:0;line-height:1.35;white-space:nowrap;
+    }
+    .tab-icon{display:none}
+    .tab.active{
+      background:var(--gold);border-color:var(--gold);color:#FFFFFF;
+      box-shadow:inset 0 -3px 0 var(--brass-l);
+    }
+    .tab-hidden{display:block;font-size:calc(10px * var(--fs,1));color:var(--c-clinic);font-weight:800}
+    [data-theme="dark"] .tab-hidden{color:var(--i-clinic)}
+    .tab.active .tab-hidden{color:#FFE0DC}
+
+    /* ── CONTENT ── */
+    .content{flex:1;padding:0 14px 110px}
+    .city-sec{display:none}
+    .city-sec.active{display:block;animation:fadeUp .25s ease}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+    /* ── CITY HERO (قاب طاقی) ── */
+    .city-hero{
+      margin:6px 5px 14px;padding:46px 16px 22px;min-height:210px;
+      display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
+      background:var(--pat),linear-gradient(170deg,#0B3B2D 0%,#0E5A44 60%,#147358 100%);background-size:48px 48px,cover;
+      border-radius:160px 160px var(--r) var(--r);text-align:center;position:relative;overflow:hidden;color:#fff;
+      border:2px solid var(--brass-l);
+      box-shadow:0 0 0 4px var(--bg),0 0 0 5px rgba(201,162,75,.55),0 10px 26px rgba(60,40,10,.18);
+    }
+    .city-hero.has-img{
+      background:
+        linear-gradient(180deg,rgba(10,28,20,.05) 15%,rgba(10,28,20,.78) 100%),
+        var(--hero-img) var(--fx,50%) var(--fy,40%) / cover no-repeat,
+        #0E5A44;
+    }
+    .city-hero.has-img .hero-skyline{display:none}
+    .hero-skyline{position:absolute;left:0;right:0;bottom:0;width:100%;height:56px;fill:rgba(255,255,255,.10);pointer-events:none}
+    .hero-name{
+      font-size:calc(32px * var(--fs,1));font-weight:900;line-height:1.3;position:relative;z-index:1;
+      color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.55);
+    }
+    .hero-orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px auto 6px;position:relative;z-index:1;color:#E8CF8F;font-size:calc(12px * var(--fs,1))}
+    .hero-orn span{height:1px;width:52px;background:linear-gradient(90deg,transparent,rgba(232,207,143,.9))}
+    .hero-orn span:last-child{background:linear-gradient(270deg,transparent,rgba(232,207,143,.9))}
+    .hero-ar{font-size:calc(19px * var(--fs,1));font-weight:700;color:#F6E3AE;position:relative;z-index:1;line-height:1.5;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+    .hero-shrine{font-size:calc(12px * var(--fs,1));font-weight:500;color:rgba(255,255,255,.9);position:relative;z-index:1;line-height:1.8;margin-top:2px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+
+    /* ── QUICK NAV ── */
+    .quick-nav{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px;padding:2px 1px 4px;scrollbar-width:none}
+    .quick-nav::-webkit-scrollbar{display:none}
+    .qn{
+      flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;
+      padding:0 16px;min-height:44px;border-radius:100px;white-space:nowrap;
+      border:1.5px solid var(--accent);background:var(--card);
+      color:var(--accent-ink,var(--accent));font-family:var(--font);font-size:calc(13px * var(--fs,1));font-weight:800;cursor:pointer;
+    }
+    .qn:active{background:rgba(var(--accent-rgb),.14)}
+    .qn .rc{width:18px;height:18px}
+    .flash{animation:flash 1.1s ease}
+    @keyframes flash{0%,60%{box-shadow:0 0 0 3px var(--accent,var(--gold))}100%{box-shadow:var(--shadow)}}
+    .sec-card,.hotel-search-wrap{scroll-margin-top:var(--stick,150px)}
+    .rc{display:block;width:22px;height:22px}
+
+    /* ── CARDS ── */
+    .sec-card{
+      --accent:var(--c-hq);--accent-rgb:var(--rgb-hq);--accent-ink:var(--i-hq);
+      background:var(--card);border:1px solid var(--border);border-top:3px solid var(--accent);
+      border-radius:var(--r);margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow);
+    }
+    .k-hq{--accent:var(--c-hq);--accent-rgb:var(--rgb-hq);--accent-ink:var(--i-hq)}
+    .k-clinic{--accent:var(--c-clinic);--accent-rgb:var(--rgb-clinic);--accent-ink:var(--i-clinic)}
+    .k-consulate{--accent:var(--c-consulate);--accent-rgb:var(--rgb-consulate);--accent-ink:var(--i-consulate)}
+    .k-hotel{--accent:var(--c-hotel);--accent-rgb:var(--rgb-hotel);--accent-ink:var(--i-hotel)}
+    .k-ins{--accent:var(--c-ins);--accent-rgb:var(--rgb-ins);--accent-ink:var(--i-ins)}
+    .k-transport{--accent:var(--c-transport);--accent-rgb:var(--rgb-transport);--accent-ink:var(--i-transport)}
+    .k-restaurant{--accent:var(--c-restaurant);--accent-rgb:var(--rgb-restaurant);--accent-ink:var(--i-restaurant)}
+    .k-parking{--accent:var(--c-parking);--accent-rgb:var(--rgb-parking);--accent-ink:var(--i-parking)}
+    .k-ziyarat{--accent:var(--c-ziyarat);--accent-rgb:var(--rgb-ziyarat);--accent-ink:var(--i-ziyarat)}
+    .k-other{--accent:var(--c-other);--accent-rgb:var(--rgb-other);--accent-ink:var(--i-other)}
+    .sec-head{
+      display:flex;align-items:center;gap:12px;padding:13px 15px;
+      border-bottom:1px solid var(--border);
+      background:linear-gradient(0deg,transparent,var(--card2));
+    }
+    .sec-ico{
+      width:40px;height:40px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;font-size:calc(18px * var(--fs,1));flex-shrink:0;
+      background:rgba(var(--accent-rgb),.12);box-shadow:0 0 0 3px var(--card),0 0 0 4px var(--brass-l);
+    }
+    .ico-hotel{background:rgba(var(--rgb-hotel),.14)}
+    .sec-info{flex:1;min-width:0}
+    .sec-info h3{font-size:calc(16px * var(--fs,1));font-weight:900;color:var(--text);line-height:1.5}
+    .badge{font-size:calc(11.5px * var(--fs,1));padding:1px 10px;border-radius:100px;font-weight:800;border:1px solid;flex-shrink:0;white-space:nowrap}
+    .badge-acc,.badge-hotel{background:transparent;color:var(--brass);border-color:var(--brass-l)}
+
+    /* ── HOTEL SEARCH BOX ── */
+    .hotel-search-wrap{
+      background:var(--card);border:1px solid var(--border);
+      border-radius:var(--r);margin-bottom:14px;overflow:visible;border-top:3px solid var(--c-hotel);
+      box-shadow:var(--shadow);position:relative;
+    }
+    .hotel-search-head{
+      display:flex;align-items:center;gap:12px;padding:13px 15px;
+      border-bottom:1px solid var(--border);
+      background:linear-gradient(0deg,transparent,var(--card2));
+      border-radius:var(--r) var(--r) 0 0;
+    }
+    .hotel-search-input-wrap{
+      display:flex;align-items:center;gap:9px;min-height:50px;
+      margin:12px 14px;padding:0 14px;border:1px solid var(--border-s);border-radius:var(--r-sm);background:var(--bg);
+    }
+    .hotel-search-input-wrap:focus-within{border-color:var(--c-hotel)}
+    .hotel-search-ico{font-size:calc(16px * var(--fs,1));color:var(--dim);flex-shrink:0}
+    .hotel-search-input{
+      flex:1;border:none;background:transparent;min-width:0;
+      font-family:var(--font);font-size:calc(14px * var(--fs,1));color:var(--text);
+      outline:none;direction:rtl;
+    }
+    .hotel-search-input::placeholder{color:var(--dim)}
+    .hotel-search-clear{
+      background:none;border:none;cursor:pointer;width:36px;height:36px;
+      font-size:calc(14px * var(--fs,1));color:var(--dim);padding:0;display:none;
+    }
+    .hotel-search-clear.show{display:block}
+    .hotel-dropdown{display:none;border-top:1px solid var(--border)}
+    .hotel-dropdown.show{display:block}
+    .hotel-drop-item{
+      display:flex;align-items:center;gap:12px;min-height:64px;
+      padding:10px 15px;cursor:pointer;transition:background .15s;
+      border-bottom:1px solid var(--border);
+    }
+    .hotel-drop-item:last-child{border-bottom:none}
+    .hotel-drop-item:active{background:var(--card2)}
+    .hotel-drop-name{font-size:calc(14.5px * var(--fs,1));font-weight:800;color:var(--text);line-height:1.5}
+    .hotel-drop-sub{font-size:calc(12px * var(--fs,1));color:var(--dim);margin-top:1px}
+    .hotel-list-cap{padding:10px 15px 2px;font-size:calc(12px * var(--fs,1));color:var(--brass);font-weight:800}
+    .hotel-more{padding:12px 15px;text-align:center;font-size:calc(13.5px * var(--fs,1));font-weight:800;color:var(--i-hotel);cursor:pointer;border-top:1px solid var(--border)}
+    .hotel-more small{font-weight:500;color:var(--dim);font-size:calc(12px * var(--fs,1))}
+    .hotel-empty{padding:16px;text-align:center;font-size:calc(13px * var(--fs,1));color:var(--dim)}
+
+    /* ── HOTEL DETAIL (expanded) ── */
+    .hotel-detail{display:none;border-top:1px solid var(--border)}
+    .hotel-detail.show{display:block}
+    .hotel-detail-head{
+      display:flex;align-items:center;gap:10px;
+      padding:12px 15px;border-bottom:1px solid var(--border);
+      background:rgba(var(--rgb-hotel),.07);
+    }
+    .hotel-detail-back{
+      background:var(--card);border:1px solid var(--border-s);border-radius:10px;
+      width:40px;height:40px;cursor:pointer;color:var(--muted);
+      display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    }
+    .hotel-detail-back svg,.chev{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;display:block}
+    .hotel-detail-name{flex:1;font-size:calc(15px * var(--fs,1));font-weight:900;color:var(--text);line-height:1.5}
+    .hotel-card-img-btn{
+      display:flex;align-items:center;gap:8px;min-height:50px;
+      padding:10px 15px;border-bottom:1px solid var(--border);
+      background:none;border-top:none;border-left:none;border-right:none;
+      width:100%;cursor:pointer;font-family:var(--font);
+      color:var(--text);font-size:calc(13.5px * var(--fs,1));font-weight:700;
+      transition:background .15s;text-align:right;
+    }
+    .hotel-card-img-btn:active{background:var(--card2)}
+    .hotel-card-img-btn span{flex:0 0 auto}
+    .hotel-card-img-btn .hc-txt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .hotel-card-img-btn .chev{color:var(--dim)}
+    .hotel-thumb{width:52px;height:52px;border-radius:12px;object-fit:cover;flex-shrink:0;border:1px solid var(--border);background:var(--card2)}
+    .hotel-thumb.lg{width:56px;height:56px;cursor:zoom-in}
+
+    /* ── PHOTO LIGHTBOX ── */
+    .photo-overlay{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:260;display:none;
+      align-items:center;justify-content:center;padding:18px;cursor:zoom-out}
+    .photo-overlay.open{display:flex}
+    .photo-box{text-align:center;animation:zoomIn .22s ease;max-width:100%}
+    .photo-box img{max-width:94vw;max-height:78vh;border-radius:18px;box-shadow:0 12px 50px rgba(0,0,0,.6);display:block;margin:0 auto}
+    .photo-cap{margin-top:14px;color:#fff;font-size:calc(15px * var(--fs,1));font-weight:700}
+    @keyframes zoomIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+
+    /* ── HOTEL GALLERY ── */
+    .card-img-wrap{position:relative}
+    .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .gal::-webkit-scrollbar{display:none}
+    .gal img{flex:0 0 100%;width:100%;max-height:68vh;object-fit:contain;scroll-snap-align:center;border-radius:0;background:#111}
+    .gal-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:none;
+      background:rgba(0,0,0,.5);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+    .gal-nav svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto}
+    .gal-prev{right:8px}.gal-next{left:8px}
+    .gal-dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
+    .gal-dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45)}
+    .gal-dots span.on{background:#fff;transform:scale(1.25)}
+    .gal-count{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:100px}
+
+    /* ── BUSINESS CARD MODAL ── */
+    .card-overlay{
+      position:fixed;inset:0;background:rgba(0,0,0,.88);
+      z-index:252;display:none;align-items:center;justify-content:center;
+      padding:20px;
+    }
+    .card-overlay.open{display:flex}
+    .card-modal{
+      background:var(--card);border:1px solid var(--brass-l);
+      border-radius:var(--r);width:100%;max-width:440px;
+      padding:16px;animation:fadeUp .25s ease;
+    }
+    .card-modal-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+    .card-modal-title{font-size:calc(15px * var(--fs,1));font-weight:900;color:var(--text)}
+    .card-modal-close{
+      width:42px;height:42px;border-radius:12px;border:1px solid var(--border-s);flex-shrink:0;
+      background:var(--card2);color:var(--muted);cursor:pointer;
+      display:flex;align-items:center;justify-content:center;font-size:calc(15px * var(--fs,1));
+    }
+    .card-img-wrap{
+      border-radius:12px;overflow:hidden;background:#111;
+      display:flex;align-items:center;justify-content:center;min-height:180px;
+    }
+    .card-img-wrap img{width:100%;height:auto;display:block}
+    .card-img-placeholder{padding:30px;text-align:center;color:var(--dim);font-size:calc(13px * var(--fs,1));line-height:2}
+
+    .addr-row{
+      display:flex;align-items:flex-start;gap:10px;
+      padding:12px 15px;border-bottom:1px solid var(--border);
+    }
+    .addr-ico{
+      width:30px;height:30px;border-radius:50%;background:rgba(var(--accent-rgb,14,90,68),.12);
+      display:flex;align-items:center;justify-content:center;font-size:calc(14px * var(--fs,1));flex-shrink:0;margin-top:1px;
+    }
+    .addr-lbl{font-size:calc(12px * var(--fs,1));color:var(--dim);font-weight:600;margin-bottom:1px}
+    .addr-txt{font-size:calc(14px * var(--fs,1));color:var(--text);line-height:1.8}
+
+    .map-row{display:flex;gap:8px;padding:10px 15px;border-bottom:1px solid var(--border)}
+    .map-btn{
+      flex:1;padding:0 6px;min-height:48px;border-radius:12px;border:1px solid var(--border-s);
+      background:var(--card);color:var(--text);font-family:var(--font);font-size:calc(13px * var(--fs,1));font-weight:700;
+      cursor:pointer;display:flex;align-items:center;justify-content:center;
+      gap:5px;text-decoration:none;transition:background .15s;white-space:nowrap;
+    }
+    .map-btn:active{background:var(--card2)}
+    .map-route{flex:1.5;border-color:var(--accent,var(--gold));background:var(--accent,var(--gold));color:#fff;font-weight:900}
+    .map-route:active{background:var(--accent,var(--gold));opacity:.85}
+
+    /* ── CONTACTS ── */
+    .divider-lbl{
+      padding:10px 15px 4px;font-size:calc(12px * var(--fs,1));color:var(--brass);font-weight:800;
+      border-top:1px solid var(--border);
+    }
+    /* اگر جا کم باشد (گوشی کوچک یا نوشته درشت) دکمه‌ها به خط بعد می‌روند تا شماره هیچ‌وقت فشرده نشود */
+    .c-item{
+      display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;
+      padding:12px 15px;border-bottom:1px solid var(--border);
+    }
+    .c-item:last-child{border-bottom:none}
+    .c-avatar{
+      width:50px;height:50px;border-radius:50%;padding:0;overflow:hidden;
+      background:rgba(var(--accent-rgb,14,90,68),.10);border:2px solid var(--accent,var(--gold));color:var(--accent-ink,var(--gold));
+      display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    }
+    .c-avatar svg{width:24px;height:24px;display:block}
+    button.c-avatar{cursor:zoom-in;font-family:var(--font)}
+    .c-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .c-info{flex:1 1 0;min-width:min-content}
+    .c-role{font-size:calc(12.5px * var(--fs,1));color:var(--accent-ink,var(--muted));font-weight:700;line-height:1.5}
+    .c-name{font-size:calc(13.5px * var(--fs,1));color:var(--text);font-weight:800;line-height:1.5}
+    /* لمس شماره = کپی */
+    .c-phone{display:inline-flex;align-items:center;gap:6px;font-family:var(--font);font-size:calc(18.5px * var(--fs,1));font-weight:900;color:var(--text);
+      direction:ltr;letter-spacing:.3px;line-height:1.4;background:none;border:none;padding:2px 0;cursor:copy;white-space:nowrap}
+    .c-phone svg{width:15px!important;height:15px!important;color:var(--dim);flex-shrink:0}
+    .c-phone.done,.c-phone.done svg{color:var(--pri-ink)}
+    .c-acts{display:flex;gap:6px;flex-shrink:0;margin-inline-start:auto}
+    .act{
+      width:46px;height:46px;border-radius:14px;border:1px solid var(--border-s);
+      background:var(--card);cursor:pointer;display:flex;align-items:center;color:var(--muted);
+      justify-content:center;text-decoration:none;transition:background .15s;
+    }
+    .act-call{background:var(--accent,var(--gold));border-color:var(--accent,var(--gold));color:#fff}
+    .act-call:active{opacity:.85}
+    .act-wa{color:var(--green-wa)}
+    .act-wa:active{background:var(--card2)}
+    .wa-icon{width:22px;height:22px;display:block}
+    @media (max-width:370px){.c-item{gap:9px;padding:12px}.c-acts{gap:5px}.act{width:44px;height:44px}.c-avatar{width:44px;height:44px}}
+
+    /* ── BOTTOM BAR (تماس اضطراری) ── */
+    .bot-bar{
+      position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+      width:100%;max-width:480px;z-index:100;
+      padding:10px 12px max(10px,env(safe-area-inset-bottom));
+      background:var(--hdr-glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--border);
+    }
+    .bot-inner{display:flex;gap:8px}
+    .bot-btn{
+      flex:1;min-height:52px;padding:0 10px;border-radius:14px;border:none;text-decoration:none;
+      font-family:var(--font);font-size:calc(14px * var(--fs,1));font-weight:900;color:#fff;
+      cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;
+    }
+    .bot-btn svg{width:20px;height:20px;flex-shrink:0}
+    .bot-btn:active{opacity:.85}
+    .bot-btn.sos-hq{background:var(--c-hq)}
+    .bot-btn.sos-clinic{background:var(--c-clinic)}
+    .bot-btn.more{flex:0 0 52px;padding:0;background:var(--card2);color:var(--text);border:1px solid var(--border-s)}
+    .bot-btn.wide{background:var(--gold)}
+
+    /* ── MODAL / QR / MORE ── */
+    .overlay{
+      position:fixed;inset:0;background:rgba(0,0,0,.6);
+      z-index:252;display:none;align-items:flex-end;justify-content:center;
+    }
+    .overlay.open{display:flex}
+    .modal{
+      background:var(--card);border-top:2px solid var(--brass-l);
+      border-radius:24px 24px 0 0;width:100%;max-width:480px;
+      padding:16px 18px max(18px,env(safe-area-inset-bottom));
+      animation:slideUp .25s ease;
+      /* وقتی گزینه‌ها از ارتفاع صفحه بیشتر است (مثلاً مرورگر کامپیوتر)، داخل پنجره اسکرول شود */
+      max-height:90vh;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;
+      scrollbar-width:thin;scrollbar-color:var(--brass-l) transparent;
+    }
+    .modal::-webkit-scrollbar{width:8px}.modal::-webkit-scrollbar-thumb{background:var(--brass-l);border-radius:8px}
+    @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+    .modal-handle{width:40px;height:4px;background:var(--border-s);border-radius:2px;margin:0 auto 14px}
+    .modal-title{font-size:calc(16px * var(--fs,1));font-weight:900;color:var(--text);text-align:center;margin-bottom:14px}
+    .qr-wrap{display:flex;justify-content:center;padding:16px;background:#fff;border-radius:14px;margin-bottom:12px}
+    .qr-url{text-align:center;font-size:calc(12px * var(--fs,1));color:var(--muted);direction:ltr;word-break:break-all;margin-bottom:14px}
+    .sheet-btn{
+      display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:0 16px;margin-bottom:8px;
+      border-radius:14px;border:1px solid var(--border-s);background:var(--card2);color:var(--text);
+      font-family:var(--font);font-size:calc(14.5px * var(--fs,1));font-weight:800;cursor:pointer;text-align:right;
+    }
+    .sheet-btn span{font-size:calc(20px * var(--fs,1))}
+    .sheet-btn:active{background:var(--gold-dim)}
+    .vw-lbl{font-size:calc(12.5px * var(--fs,1));font-weight:800;color:var(--brass);margin:14px 4px 8px}
+    .vw-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+    .vw-opts button{min-height:56px;padding:8px 6px;border-radius:14px;border:1.5px solid var(--border-s);background:var(--card);color:var(--text);cursor:pointer;line-height:1.5}
+    .vw-opts button small{display:block;font-size:12px;color:var(--muted);font-weight:700}
+    .vw-opts button.on{border-color:var(--gold);background:var(--gold-dim);color:var(--pri-ink)}
+    .modal-close{
+      width:100%;min-height:50px;border-radius:14px;border:1px solid var(--border-s);
+      background:var(--card);color:var(--muted);font-family:var(--font);
+      font-size:calc(14px * var(--fs,1));font-weight:700;cursor:pointer;
+    }
+
+    /* ── TOAST ── */
+    .toast{
+      position:fixed;bottom:96px;left:50%;
+      transform:translateX(-50%) translateY(16px);
+      background:var(--text);color:var(--bg);
+      border-radius:100px;padding:10px 20px;
+      font-size:calc(13px * var(--fs,1));font-weight:800;
+      box-shadow:var(--shadow);opacity:0;transition:all .25s;
+      z-index:300;pointer-events:none;width:max-content;max-width:calc(100% - 32px);text-align:center;line-height:1.7;
+    }
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+    /* ── FOOTER ── */
+    .foot-mini{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;margin:18px 0 0;
+      font-size:calc(12.5px * var(--fs,1));color:var(--dim);text-align:center}
+    .foot-mini strong{color:var(--brass);font-weight:800}
+    .foot-mini button{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 6px;border:none;background:none;cursor:pointer;
+      font-family:var(--font);font-size:calc(13px * var(--fs,1));font-weight:800;color:var(--pri-ink)}
+    .foot-mini .chev{width:15px;height:15px}
+    .foot-mini .fm-up{display:inline-flex;align-items:center;gap:5px}
+    .foot-mini .fm-up .ico{width:15px;height:15px}
+
+    /* ── ABOUT (درباره برنامه) ── */
+    .about{max-height:90vh;overflow-y:auto;text-align:center;overscroll-behavior:contain}
+    .about-head{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:14px}
+    .about-icon{width:72px;height:72px;border-radius:20px;background:var(--app-icon,url(app-icon-192.png)) center/cover,#0B3B2D;
+      box-shadow:0 0 0 3px var(--card),0 0 0 4px var(--brass-l),0 6px 18px rgba(60,40,10,.2)}
+    .about-name{font-size:calc(19px * var(--fs,1));font-weight:900;color:var(--text);line-height:1.4;margin-top:6px}
+    .about-sub{font-size:calc(13px * var(--fs,1));color:var(--muted);line-height:1.7}
+    .footer{position:relative;margin:18px 0 14px;background:var(--card2);border:1px solid var(--border);
+      border-radius:var(--r);padding:22px 14px 14px;text-align:center}
+    .footer::before{content:'✦';position:absolute;top:-13px;left:50%;transform:translateX(-50%);width:26px;height:26px;line-height:26px;
+      border-radius:50%;background:var(--card);color:var(--brass-l);font-size:14px;border:1px solid var(--brass-l)}
+    .about-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+    .about-acts .sheet-btn{margin:0;justify-content:center}
+    .footer-bismillah{font-size:calc(16px * var(--fs,1));color:var(--pri-ink);font-weight:800;margin-bottom:10px;line-height:1.9}
+    .footer-text{font-size:calc(13px * var(--fs,1));color:var(--muted);line-height:2;margin-bottom:6px}
+    .footer-text strong{color:var(--pri-ink);font-weight:800}
+    .footer-bold{font-size:calc(13.5px * var(--fs,1));color:var(--pri-ink);font-weight:800;line-height:2;margin-bottom:6px}
+    .footer-update{margin-top:12px;font-size:calc(12px * var(--fs,1));color:var(--dim)}
+    .footer-update strong{color:var(--brass);font-weight:800}
+    .footer-admin{display:inline-flex;align-items:center;min-height:40px;margin-top:12px;padding:0 16px;font-size:calc(12px * var(--fs,1));color:var(--dim);text-decoration:none;
+      border:1px dashed var(--border-s);border-radius:100px}
+    .footer-divider{height:1px;background:linear-gradient(90deg,transparent,var(--brass-l),transparent);margin:12px 0}
+
+    ::-webkit-scrollbar{width:3px}
+    ::-webkit-scrollbar-thumb{background:var(--border-s);border-radius:3px}
+  </style>
+</head>
+<body>
+<div class="app-wrapper">
+
+  <!-- HEADER -->
+  <header class="header" role="banner">
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="brand-icon" aria-hidden="true">
+                                                🕌
+      </div>
+        <div class="brand-text">
+          <h1 id="appTitle">راهنمای کاروان عراق</h1>
+          <p id="appSub">ستادها، درمانگاه‌ها و شماره‌های تماس</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="fsBtn" aria-label="اندازه و نوع قلم" title="اندازه و نوع قلم">Aa</button>
+        <button class="icon-btn" id="themeBtn" aria-label="فعال کردن حالت تیره"></button>
+        <img src="hajj-logo.png" class="hajj-logo" alt="سازمان حج و زیارت" title="سازمان حج و زیارت"
+             onerror="this.style.display='none'">
+      </div>
+    </div>
+  </header>
+
+  <!-- SEARCH (در صفحه «جستجو» نمایش داده می‌شود) -->
+  <div id="searchPark" style="display:none">
+  <div class="search-wrap" role="search">
+    <div class="search-box">
+      <span class="search-ico" aria-hidden="true">🔍</span>
+      <input type="search" id="searchInput" placeholder="جستجوی شماره یا نقش..." aria-label="جستجوی شماره تماس">
+      <button class="search-clear" id="searchClear" aria-label="پاک کردن جستجو">✕</button>
+    </div>
+  </div>
+  <div class="search-results" id="searchResults" role="region" aria-label="نتایج جستجو">
+    <div class="sr-header">نتایج جستجو</div>
+    <div id="srBody"></div>
+  </div>
+  </div>
+
+  <!-- INSTALL BANNER -->
+  <div class="install-banner" id="installBanner" role="complementary" aria-label="نصب برنامه">
+    <span aria-hidden="true" style="font-size:20px">📲</span>
+    <div class="install-text">
+      <strong>نصب روی گوشی</strong>
+      بدون اینترنت هم کار می‌کند
+    </div>
+    <button class="install-btn" id="installBtn">نصب</button>
+  </div>
+  
+  <!-- CONTENT (rendered by JS) -->
+  <main class="content" id="mainContent"></main>
+
+  <!-- BOTTOM BUTTONS -->
+  <div class="bot-bar">
+    <nav id="sosBar" aria-label="منوی اصلی"></nav>
+  </div>
+
+</div><!-- /app-wrapper -->
+
+<!-- PHOTO LIGHTBOX -->
+<div class="photo-overlay" id="photoOverlay" onclick="closePhoto()" role="dialog" aria-modal="true" aria-label="نمایش تصویر">
+  <div class="photo-box"><img id="photoImg" alt=""><div class="photo-cap" id="photoCap"></div></div>
+</div>
+
+<!-- BUSINESS CARD MODAL -->
+<div class="card-overlay" id="cardOverlay" role="dialog" aria-modal="true" aria-label="کارت ویزیت هتل">
+  <div class="card-modal">
+    <div class="card-modal-header">
+      <div class="card-modal-title" id="cardModalTitle">کارت ویزیت هتل</div>
+      <button class="card-modal-close" onclick="closeCardModal()" aria-label="بستن">✕</button>
+    </div>
+    <div class="card-img-wrap" id="cardImgWrap"></div>
+  </div>
+</div>
+
+<!-- QR MODAL -->
+<div class="overlay" id="qrOverlay" role="dialog" aria-modal="true" aria-label="QR کد برنامه">
+  <div class="modal">
+    <div class="modal-handle" aria-hidden="true"></div>
+    <div class="modal-title">📱 QR کد برنامه</div>
+    <div class="qr-wrap"><div id="qrcode"></div></div>
+    <p class="qr-url" id="qrUrl"></p>
+    <button class="modal-close" onclick="closeQR()">بستن</button>
+  </div>
+</div>
+
+<!-- MORE SHEET -->
+<div class="overlay" id="viewOverlay" role="dialog" aria-modal="true" aria-label="تنظیم نمایش">
+  <div class="modal">
+    <div class="modal-handle" aria-hidden="true"></div>
+    <div class="modal-title">تنظیم نمایش</div>
+    <div class="vw-lbl">اندازه نوشته</div>
+    <div class="vw-opts" id="vwFs"></div>
+    <div class="vw-lbl">نوع قلم</div>
+    <div class="vw-opts" id="vwFont"></div>
+    <button class="modal-close" onclick="closeView()">بستن</button>
+  </div>
+</div>
+
+<div class="overlay" id="moreOverlay" role="dialog" aria-modal="true" aria-label="گزینه‌های بیشتر">
+  <div class="modal">
+    <div class="modal-handle" aria-hidden="true"></div>
+    <div class="modal-title">گزینه‌های بیشتر</div>
+    <button class="sheet-btn" onclick="closeMore();shareApp()"><span aria-hidden="true">🔗</span>اشتراک‌گذاری برنامه</button>
+    <button class="sheet-btn" onclick="closeMore();showQR()"><span aria-hidden="true">📱</span>QR کد برنامه</button>
+    <button class="sheet-btn" onclick="openAbout()"><span aria-hidden="true">ℹ️</span>درباره برنامه</button>
+    <button class="sheet-btn" onclick="closeMore();openNotices()"><span aria-hidden="true">📢</span>اطلاعیه‌ها</button>
+    <button class="sheet-btn" onclick="openBale()"><span aria-hidden="true">📩</span>اطلاعیه‌ها در بله</button>
+    <button class="sheet-btn" id="moreZy" onclick="openZyarat()"><span aria-hidden="true">📿</span>زیارت‌نامه‌ها</button>
+    <button class="sheet-btn" onclick="closeMore();openAzan()"><span aria-hidden="true">🕌</span>اوقات شرعی</button>
+    <button class="sheet-btn" onclick="closeMore();openGuide()"><span aria-hidden="true">📘</span>راهنمای زائر</button>
+    <button class="sheet-btn" onclick="closeMore();openToday()"><span aria-hidden="true">🌤️</span>هوا و ساعت</button>
+    <button class="sheet-btn" onclick="closeMore();openStay()"><span aria-hidden="true">📅</span>تاریخ خروج از عراق</button>
+    <button class="sheet-btn" onclick="closeMore();openFlight()"><span aria-hidden="true">✈️</span>ساعت حرکت به فرودگاه</button>
+    <button class="sheet-btn" onclick="closeMore();openCurrency()"><span aria-hidden="true">💱</span>تبدیل دینار و تومان</button>
+    <button class="sheet-btn" onclick="closeMore();openLost()"><span aria-hidden="true">🆘</span>گم شده‌ام (کارت آدرس هتل)</button>
+    <button class="sheet-btn" onclick="openMyReminders()"><span aria-hidden="true">⏰</span>یادآوری‌های من</button>
+    <button class="sheet-btn" id="moreMgr" onclick="openMgr()"><span aria-hidden="true">🔐</span>ورود مدیران کاروان</button>
+    <button class="sheet-btn" id="moreInstall" style="display:none" onclick="closeMore();document.getElementById('installBtn').click()"><span aria-hidden="true">📲</span>نصب روی گوشی</button>
+    <button class="modal-close" onclick="closeMore()">بستن</button>
+  </div>
+</div>
+
+<!-- ABOUT SHEET -->
+<div class="overlay" id="aboutOverlay" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" onclick="if(event.target===this)closeAbout()">
+  <div class="modal about" id="aboutBox"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- DATA FILE (must come before main script) -->
+<script src="data.js"></script>
+<script src="version.js"></script>
+<script src="icons.js"></script>
+<script src="jdp.js"></script>
+<script src="food.js"></script>
+<script src="map-viewer.js"></script>
+<script src="banner.js"></script>
+<script src="prayer.js"></script>
+<script src="besat.js"></script>
+<script src="reminder.js"></script>
+<script src="home.js"></script>
+<script src="emergency.js"></script>
+<script src="zyarat.js"></script>
+<script src="wa.js"></script>
+<script src="lost.js"></script>
+<script src="azan.js"></script>
+<script src="notice.js"></script>
+<script src="currency.js"></script>
+<script src="stay.js"></script>
+<script src="today.js"></script>
+<script src="guide.js"></script>
+<script src="reviews.js"></script>
+<script src="stats.js"></script>
+<script src="bale.js"></script>
+<script src="flight-def.js"></script>
+<script src="flight.js"></script>
+<script src="mgr.js"></script>
+<script src="mgr-lost.js"></script>
+<script src="food-today.js"></script>
+
+<script>
+/* ══════════════════════════════════════════
+   PREVIEW (پیش‌نمایش مدیر) + نمایش بخش‌های پنهان برای مدیر
+══════════════════════════════════════════ */
+const PREVIEW = new URLSearchParams(location.search).has('preview');
+let IS_ADMIN_DEVICE = false;
+try {
+  IS_ADMIN_DEVICE = !!(sessionStorage.getItem('caravan-admin-token') || localStorage.getItem('caravan-admin-token'));
+  if (!sessionStorage.getItem('caravan-admin-token') && localStorage.getItem('caravan-admin-token')) {
+    sessionStorage.setItem('caravan-admin-token', localStorage.getItem('caravan-admin-token'));
+  }
+  localStorage.removeItem('caravan-admin-token');
+} catch (e) {}
+const SHOW_HIDDEN = PREVIEW || IS_ADMIN_DEVICE;
+/* هتل‌های پنهان (مثلاً واردشده و هنوز تأییدنشده) فقط برای مدیر و پیش‌نمایش */
+if (!SHOW_HIDDEN) CARAVAN_DATA.cities.forEach(c => { if (c.hotels) c.hotels = c.hotels.filter(h => !h.hidden); });
+if (PREVIEW) {
+  try {
+    const draft = JSON.parse(localStorage.getItem('caravan-draft') || 'null');
+    if (draft) { Object.keys(CARAVAN_DATA).forEach(k => delete CARAVAN_DATA[k]); Object.assign(CARAVAN_DATA, draft); }
+  } catch (e) {}
+  document.querySelector('.app-wrapper').insertAdjacentHTML('afterbegin',
+    '<div class="preview-bar">👁 پیش‌نمایش مدیر — این نسخه هنوز منتشر نشده است<a href="index.html">نسخه منتشرشده</a></div>');
+  /* هر تغییری در پنل ادمین، این تب را خودکار تازه می‌کند */
+  window.addEventListener('storage', e => {
+    if (e.key !== 'caravan-draft') return;
+    try {
+      sessionStorage.setItem('caravan-scroll', String(window.scrollY));
+      const b = document.getElementById('fvBody');
+      if (b) sessionStorage.setItem('caravan-food-scroll', String(b.scrollTop));
+    } catch (_) {}
+    location.reload();
+  });
+}
+
+/* ══════════════════════════════════════════
+   THEME  (persisted in localStorage)
+══════════════════════════════════════════ */
+const themeBtn = document.getElementById('themeBtn');
+const savedTheme = localStorage.getItem('caravan-theme');
+let dark = savedTheme ? savedTheme === 'dark' : false;
+
+function applyTheme(isDark) {
+  dark = isDark;
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  themeBtn.innerHTML = ico(dark ? 'sun' : 'moon');
+  const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = dark ? '#14110C' : '#FAF6EE';
+  themeBtn.setAttribute('aria-label', dark ? 'فعال کردن حالت روشن' : 'فعال کردن حالت تیره');
+  localStorage.setItem('caravan-theme', dark ? 'dark' : 'light');
+}
+applyTheme(dark);
+themeBtn.addEventListener('click', () => applyTheme(!dark));
+
+/* ══════════════════════════════════════════
+   HELPERS
+══════════════════════════════════════════ */
+const WA_ICON = `<svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+</svg>`;
+
+const PHONE_ICON = `<svg style="width:21px;height:21px;display:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.01 1.21 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+</svg>`;
+
+const COPY_ICON = `<svg style="width:20px;height:20px;display:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+  <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+</svg>`;
+
+const USER_ICON = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>`;
+const CHEV_BACK = `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 5 16 12 9 19"/></svg>`;
+const CHEV_FWD = `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 5 8 12 15 19"/></svg>`;
+
+const PLACE_META = { ziyarat: ['🕌', 'زیارتی'], restaurant: ['🍽️', 'رستوران'], parking: ['🅿️', 'پارکینگ'], clinic: ['🏥', 'درمانگاه'], other: ['📍', 'مکان'] };
+
+const RC_ICON = `<svg class="rc" viewBox="0 0 24 24" aria-hidden="true"><path fill="#D32F2F" d="M16.46 4.85A9 9 0 1 0 16.46 19.15 7.3 7.3 0 1 1 16.46 4.85Z"/></svg>`;
+
+function coordsFrom(url) {
+  if (!url) return null;
+  let u = url;
+  try { u = decodeURIComponent(url); } catch(e) {}
+  const m = u.match(/[?&](?:q|query|ll|destination)=\s*(-?\d+\.?\d*)\s*,\s*(-?\d+\.?\d*)/) ||
+            u.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) ||
+            u.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
+  return m ? m[1] + ',' + m[2] : null;
+}
+function routeUrl(googleUrl) {
+  const c = coordsFrom(googleUrl);
+  if (c) return 'https://www.google.com/maps/dir/?api=1&destination=' + c;
+  return googleUrl || '';
+}
+function mapRowHTML(neshan, google) {
+  const route = routeUrl(google);
+  if (!neshan && !google) return '';
+  let h = '<div class="map-row">';
+  if (route) h += `<a href="${route}" target="_blank" rel="noopener" class="map-btn map-route">🧭 مسیریابی</a>`;
+  if (neshan) h += `<a href="${neshan}" target="_blank" rel="noopener" class="map-btn map-n">🗺️ نشان</a>`;
+  if (google) h += `<a href="${google}" target="_blank" rel="noopener" class="map-btn map-n">🌍 گوگل مپ</a>`;
+  return h + '</div>';
+}
+
+function avatarHTML(c, emoji, cls = '') {
+  if (c.photo) {
+    const cap = (c.name || c.role || '').replace(/"/g, '&quot;');
+    return `<button type="button" class="c-avatar has-photo ${cls}" data-photo="${c.photo}" data-cap="${cap}" aria-label="بزرگ‌نمایی تصویر ${cap}"><img src="${c.photo}" alt="" loading="lazy"></button>`;
+  }
+  return `<div class="c-avatar ${cls}" aria-hidden="true">${USER_ICON}</div>`;
+}
+function openPhoto(src, cap) {
+  document.getElementById('photoImg').src = src;
+  document.getElementById('photoCap').textContent = cap || '';
+  document.getElementById('photoOverlay').classList.add('open');
+}
+function closePhoto() { document.getElementById('photoOverlay').classList.remove('open'); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('.has-photo');
+  if (b) openPhoto(b.dataset.photo, b.dataset.cap);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closePhoto(); closeAbout(); closeMore(); } });
+
+function buildPhone(num, cc) {
+  return '+' + cc + (num.startsWith('0') ? num.slice(1) : num);
+}
+
+function contactHTML(c, avatarEmoji = '👤') {
+  const intl = buildPhone(c.phone, c.countryCode);
+  return `
+  <div class="c-item">
+    ${avatarHTML(c, avatarEmoji)}
+    <div class="c-info">
+      <div class="c-role">${c.role}</div>
+      ${phoneHTML(c.phone)}
+      ${c.name ? `<div class="c-name">${c.name}</div>` : ''}
+    </div>
+    <div class="c-acts">
+      <a href="tel:${intl}" class="act act-call" aria-label="تماس با ${c.role}" title="تماس">
+        ${PHONE_ICON}
+      </a>
+      <a href="https://wa.me/${intl.replace('+','')}" target="_blank" rel="noopener"
+         class="act act-wa" aria-label="پیام واتساپ به ${c.role}" title="واتساپ">
+        ${WA_ICON}
+      </a>
+    </div>
+  </div>`;
+}
+
+/* cityId لازم است تا هر شهر سرچ مستقل داشته باشد */
+function hotelSearchSection(cityId, hotels) {
+  return `
+  <div class="hotel-search-wrap k-hotel" id="hotel-wrap-${cityId}">
+    <div class="hotel-search-head">
+      <div class="sec-ico ico-hotel" aria-hidden="true">🏨</div>
+      <div class="sec-info"><h3>جستجوی هتل</h3></div>
+      <span class="badge badge-hotel">هتل</span>
+    </div>
+    <div class="hotel-search-input-wrap">
+      <span class="hotel-search-ico" aria-hidden="true">🔍</span>
+      <input class="hotel-search-input" type="search"
+             placeholder="نام یا کد هتل را بنویسید..."
+             oninput="hotelSearch(this,'${cityId}')"
+             autocomplete="off" aria-label="جستجوی هتل">
+      <button class="hotel-search-clear" onclick="hotelClear('${cityId}')" aria-label="پاک کردن">✕</button>
+    </div>
+    <div class="hotel-dropdown" id="hotel-drop-${cityId}"></div>
+    <div class="hotel-detail"  id="hotel-detail-${cityId}"></div>
+  </div>`;
+}
+
+/* داده هتل‌ها را به ازای هر شهر نگه می‌داریم */
+const _hotelData = {};
+
+const HOTEL_PREVIEW = 5;
+
+function hotelThumb(h, cls = '', attrs = '') {
+  const first = hotelImages(h)[0];
+  return first
+    ? `<img class="hotel-thumb ${cls}" src="${first}" alt="" loading="lazy" ${attrs} onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🏨',style:'font-size:22px'}))">`
+    : `<span style="font-size:22px" aria-hidden="true">🏨</span>`;
+}
+
+function hotelItemsHTML(cityId, list) {
+  return list.map(h => `
+      <div class="hotel-drop-item" onclick="hotelSelect('${cityId}','${h.id.replace(/'/g,"\\'")}')">
+        ${hotelThumb(h)}
+        <div>
+          <div class="hotel-drop-name">${h.name}${h.code ? `<span class="hcode">کد ${faDigits(h.code)}</span>` : ''}${h.hidden ? '<span class="hcode" style="color:#c0392b;border-color:#c0392b">پنهان</span>' : ''}${rvMini(cityId, h.id)}</div>
+          ${h.nameEn ? `<div class="hotel-drop-sub">${h.nameEn}</div>` : ''}
+        </div>
+      </div>`).join('');
+}
+
+/* وقتی کادر جستجو خالی است: چند هتل اول را نشان بده */
+function showDefaultHotels(cityId, all) {
+  const drop = document.getElementById('hotel-drop-' + cityId);
+  const hotels = _hotelData[cityId] || [];
+  if (!drop || !hotels.length) return;
+  const list = all ? hotels : hotels.slice(0, HOTEL_PREVIEW);
+  let html = `<div class="hotel-list-cap">${all ? 'همه هتل‌ها' : 'هتل‌ها'}</div>` + hotelItemsHTML(cityId, list);
+  if (!all && hotels.length > HOTEL_PREVIEW) {
+    html += `<div class="hotel-more" onclick="showDefaultHotels('${cityId}', true)">
+      نمایش همه هتل‌ها (${(hotels.length).toLocaleString('fa')}) ▾<br><small>یا نام هتل را در کادر بالا جستجو کنید</small></div>`;
+  }
+  drop.innerHTML = html;
+  drop.classList.add('show');
+}
+
+function hotelSearch(input, cityId) {
+  const q = input.value.trim();
+  const clearBtn = input.parentElement.querySelector('.hotel-search-clear');
+  clearBtn.classList.toggle('show', q.length > 0);
+
+  const drop = document.getElementById('hotel-drop-' + cityId);
+  const detail = document.getElementById('hotel-detail-' + cityId);
+  detail.classList.remove('show');
+  detail.innerHTML = '';
+
+  if (!q) { showDefaultHotels(cityId); return; }
+
+  const hotels = _hotelData[cityId] || [];
+  const qd = toEnDigits(q);
+  const results = hotels.filter(h =>
+    h.name.includes(q) || (h.nameEn || '').toLowerCase().includes(q.toLowerCase()) ||
+    (h.code && toEnDigits(String(h.code)) === qd)
+  );
+
+  if (!results.length) {
+    drop.innerHTML = `<div class="hotel-empty">هتلی با این نام پیدا نشد</div>`;
+  } else {
+    drop.innerHTML = hotelItemsHTML(cityId, results);
+  }
+  drop.classList.add('show');
+}
+
+function hotelSelect(cityId, hotelId) {
+  const hotel = (_hotelData[cityId] || []).find(h => h.id === hotelId);
+  if (!hotel) return;
+
+  const drop = document.getElementById('hotel-drop-' + cityId);
+  const detail = document.getElementById('hotel-detail-' + cityId);
+  const input = document.querySelector(`#hotel-wrap-${cityId} .hotel-search-input`);
+
+  drop.classList.remove('show');
+  input.value = hotel.name;
+
+  let html = `
+    <div class="hotel-detail-head">
+      <button class="hotel-detail-back" onclick="hotelClear('${cityId}')" aria-label="بازگشت">${CHEV_BACK}</button>
+      ${hotelThumb(hotel, 'lg', `onclick="openGallery('${cityId}','${hotel.id.replace(/'/g,"\\'")}')"`)}
+      <div class="hotel-detail-name">${hotel.name}</div>
+      <span class="badge badge-hotel">${hotel.code ? 'کد ' + faDigits(hotel.code) : 'هتل'}</span>
+    </div>
+    ${hotelMineBtn(cityId, hotel.id)}`;
+
+  const cityOfHotel = CARAVAN_DATA.cities.find(c => c.id === cityId);
+  if (cityOfHotel && cityOfHotel.map && cityOfHotel.map.image) {
+    html += `
+    <button class="hotel-map-btn" onclick="openCityMap('${cityId}','${hotel.code || ''}')">
+      <span aria-hidden="true">🗺️</span>
+      <span>${hotel.code ? `پیدا کردن روی نقشه شهر (شماره ${faDigits(hotel.code)})` : 'نمایش نقشه شهر'}</span>
+    </button>`;
+  }
+
+  if (hotel.address) {
+    html += `
+    <div class="addr-row">
+      <div class="addr-ico" aria-hidden="true">📍</div>
+      <div class="addr-body">
+        <div class="addr-lbl">آدرس</div>
+        <div class="addr-txt">${hotel.address}</div>
+      </div>
+    </div>`;
+  }
+
+  const imgs = hotelImages(hotel);
+  if (imgs.length) {
+    html += `
+    <button class="hotel-card-img-btn" onclick="openGallery('${cityId}','${hotel.id.replace(/'/g,"\\'")}')"
+            aria-label="مشاهده تصاویر هتل">
+      <span aria-hidden="true">🖼️</span>
+      <span class="hc-txt">مشاهده تصاویر هتل${imgs.length > 1 ? ' (' + imgs.length.toLocaleString('fa') + ' تصویر)' : ''}</span>
+      ${CHEV_FWD}
+    </button>`;
+  }
+
+  html += mapRowHTML(hotel.mapNeshanUrl, hotel.mapGoogleUrl);
+
+  if (hotel.contacts && hotel.contacts.length > 0) {
+    html += `<div class="divider-lbl">شماره‌های تماس</div><div class="contacts" role="list">`;
+    hotel.contacts.forEach(c => { html += contactHTML(c, '📞'); });
+    html += `</div>`;
+  }
+
+  html += rvBoxHTML(cityId, hotel.id);
+
+  detail.innerHTML = html;
+  detail.classList.add('show');
+  rvLoad(cityId, hotel.id);
+}
+
+function hotelClear(cityId) {
+  const input = document.querySelector(`#hotel-wrap-${cityId} .hotel-search-input`);
+  const clearBtn = document.querySelector(`#hotel-wrap-${cityId} .hotel-search-clear`);
+  const drop = document.getElementById('hotel-drop-' + cityId);
+  const detail = document.getElementById('hotel-detail-' + cityId);
+  if (input) input.value = '';
+  if (clearBtn) clearBtn.classList.remove('show');
+  detail.classList.remove('show'); detail.innerHTML = '';
+  showDefaultHotels(cityId);
+}
+
+function hotelImages(h) {
+  return (h.images && h.images.length) ? h.images : (h.cardImage ? [h.cardImage] : []);
+}
+
+let galIdx = 0, galCount = 0;
+function openGallery(cityId, hotelId) {
+  const hotel = (_hotelData[cityId] || []).find(h => h.id === hotelId);
+  if (!hotel) return;
+  const imgs = hotelImages(hotel);
+  if (!imgs.length) return;
+  galIdx = 0; galCount = imgs.length;
+  document.getElementById('cardModalTitle').textContent = hotel.name;
+  document.getElementById('cardImgWrap').innerHTML = `
+    <div class="gal" id="gal" onscroll="galScroll()">
+      ${imgs.map((src, i) => `<img src="${src}" alt="تصویر ${i + 1} از ${hotel.name}" loading="${i ? 'lazy' : 'eager'}" onerror="this.style.opacity=.25">`).join('')}
+    </div>
+    ${imgs.length > 1 ? `
+    <button class="gal-nav gal-prev" onclick="galGo(-1)" aria-label="قبلی"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 5 16 12 9 19"/></svg></button>
+    <button class="gal-nav gal-next" onclick="galGo(1)" aria-label="بعدی"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 5 8 12 15 19"/></svg></button>
+    <div class="gal-dots" id="galDots">${imgs.map((_, i) => `<span class="${i ? '' : 'on'}"></span>`).join('')}</div>
+    <div class="gal-count" id="galCount" dir="ltr">${(1).toLocaleString('fa')} / ${imgs.length.toLocaleString('fa')}</div>` : ''}`;
+  document.getElementById('cardOverlay').classList.add('open');
+  galNav();
+}
+/* فلش قبلی در تصویر اول و فلش بعدی در تصویر آخر پنهان می‌شود */
+function galNav() {
+  const prev = document.querySelector('.gal-prev'), next = document.querySelector('.gal-next');
+  if (prev) prev.style.display = galIdx <= 0 ? 'none' : 'flex';
+  if (next) next.style.display = galIdx >= galCount - 1 ? 'none' : 'flex';
+}
+function galScroll() {
+  const g = document.getElementById('gal');
+  if (!g || !g.clientWidth) return;
+  const i = Math.min(galCount - 1, Math.round(Math.abs(g.scrollLeft) / g.clientWidth));
+  if (i === galIdx) return;
+  galIdx = i;
+  galNav();
+  document.querySelectorAll('#galDots span').forEach((d, k) => d.classList.toggle('on', k === i));
+  const c = document.getElementById('galCount');
+  if (c) c.textContent = (i + 1).toLocaleString('fa') + ' / ' + galCount.toLocaleString('fa');
+}
+function galGo(d) {
+  const g = document.getElementById('gal');
+  const i = Math.max(0, Math.min(galCount - 1, galIdx + d));
+  if (g && g.children[i]) g.children[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+}
+
+function closeCardModal() {
+  document.getElementById('cardOverlay').classList.remove('open');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('cardOverlay').addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeCardModal();
+  });
+});
+
+function sectionCard(opts) {
+  const {id, kind, icoClass, icoEmoji, title, badge, badgeClass, address, mapNeshan, mapGoogle, contacts, banner} = opts;
+  let html = `
+  <div class="sec-card k-${kind}" id="${id}">
+    ${secBannerHTML(banner, title)}
+    <div class="sec-head">
+      <div class="sec-ico ${icoClass}" aria-hidden="true">${icoEmoji}</div>
+      <div class="sec-info"><h3>${title}</h3></div>
+      <span class="badge ${badgeClass}">${badge}</span>
+    </div>`;
+
+  if (address) {
+    html += `
+    <div class="addr-row">
+      <div class="addr-ico" aria-hidden="true">📍</div>
+      <div class="addr-body">
+        <div class="addr-lbl">آدرس</div>
+        <div class="addr-txt">${address}</div>
+      </div>
+    </div>`;
+  }
+
+  html += mapRowHTML(mapNeshan, mapGoogle);
+
+  if (contacts && contacts.length > 0) {
+    html += `<div class="divider-lbl" aria-label="شماره‌های تماس">شماره‌های تماس</div>`;
+    html += `<div class="contacts" role="list">`;
+    contacts.forEach(c => { html += contactHTML(c); });
+    html += `</div>`;
+  }
+
+  html += `</div>`;
+  return html;
+}
+
+function globalCardHTML(group, icon, kind) {
+  if (!group || !group.contacts || !group.contacts.length) return '';
+  return `
+  <div class="global-ins k-${kind}">
+    <div class="global-ins-head">
+      <div class="global-ins-ico${icon.startsWith('<img') ? ' has-logo' : ''}" aria-hidden="true">${icon}</div>
+      <div class="global-ins-title">${group.title}</div>
+    </div>
+    <div class="contacts" role="list">${group.contacts.map(c => contactHTML(c)).join('')}</div>
+  </div>`;
+}
+
+/* ══════════════════════════════════════════
+   RENDER from CARAVAN_DATA
+══════════════════════════════════════════ */
+function render() {
+  const site = CARAVAN_DATA.site || {};
+  if (site.appTitle) {
+    document.getElementById('appTitle').textContent = site.appTitle;
+    document.title = site.appTitle;
+  }
+  if (site.icon && site.icon.i192) {
+    document.documentElement.style.setProperty('--app-icon', `url("${site.icon.i192}")`);
+    document.querySelector('link[rel="icon"]').href = site.icon.i192;
+    document.querySelector('link[rel="apple-touch-icon"]').href = site.icon.apple || site.icon.i192;
+  }
+  if (site.iconName) {
+    const m = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+    if (m) m.content = site.iconName;
+  }
+  if (site.appSubtitle !== undefined) document.getElementById('appSub').textContent = site.appSubtitle;
+  // update date
+
+  CARAVAN_DATA.cities.forEach(c => { _hotelData[c.id] = c.hotels || []; });
+
+  // برگرداندن شهر انتخاب‌شده قبلی (مثلاً بعد از بروزرسانی خودکار صفحه)
+  try { homeCityId = sessionStorage.getItem('caravan-city') || null; } catch(e) {}
+  cityPicked = !!homeCityId;
+  renderHome();
+  cityFromLocation();
+}
+
+const DEFAULT_FOOTER = [
+  { type: 'heading', text: '✦ بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيم ✦' },
+  { type: 'bold',    text: 'هزینه استفاده از این برنامه' },
+  { type: 'text',    text: 'صلواتی نثار روح پاک شهدا و درگذشتگان 🌹' },
+  { type: 'divider', text: '' },
+  { type: 'text',    text: 'طراحی و برنامه‌نویسی: **محمد میراحمدیان**\nاگر این برنامه برایتان مفید بود،' },
+  { type: 'bold',    text: 'پدرم را هم در دعایتان یاد کنید 🤲' }
+];
+
+function escHtml(t) {
+  return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+/* **متن** → پررنگ ، خط جدید → br */
+function richText(t) {
+  return escHtml(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+}
+
+/* نسخه و تاریخ بروزرسانی را GitHub Action در version.js می‌نویسد (دستی نیست) */
+const verFa = s => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+function appUpdated() { const v = window.APP_VERSION; return v && v.date ? verFa(v.date) : (CARAVAN_DATA.lastUpdate || '—'); }
+function appVersion() { const v = window.APP_VERSION; return v && v.version ? verFa(v.version) : ''; }
+
+/* پایین صفحه فقط یک خط؛ متن کامل در صفحه «درباره برنامه» */
+function footerHTML() {
+  return `
+  <footer class="foot-mini" role="contentinfo">
+    <span class="fm-up">${ico('clock')} آخرین بروزرسانی: <strong>${escHtml(appUpdated())}</strong></span>
+    <span aria-hidden="true">·</span>
+    <button type="button" onclick="openAbout()">درباره برنامه ${CHEV_FWD}</button>
+  </footer>`;
+}
+function aboutHTML() {
+  const site = CARAVAN_DATA.site || {};
+  const blocks = site.footer || DEFAULT_FOOTER;
+  const body = blocks.map(b => {
+    if (b.type === 'divider') return '<div class="footer-divider"></div>';
+    const cls = { heading: 'footer-bismillah', bold: 'footer-bold', text: 'footer-text' }[b.type] || 'footer-text';
+    return `<div class="${cls}">${richText(b.text || '')}</div>`;
+  }).join('');
+  return `
+    <div class="modal-handle" aria-hidden="true"></div>
+    <div class="about-head">
+      <div class="about-icon" aria-hidden="true"></div>
+      <div class="about-name" id="aboutTitle">${escHtml(site.appTitle || 'راهنمای کاروان عراق')}</div>
+      ${site.appSubtitle ? `<div class="about-sub">${escHtml(site.appSubtitle)}</div>` : ''}
+    </div>
+    ${body ? `<div class="footer">${body}
+      <div class="footer-update"><span aria-hidden="true">🕐</span> آخرین بروزرسانی: <strong>${escHtml(appUpdated())}</strong>${appVersion() ? ` · نسخه <strong>${escHtml(appVersion())}</strong>` : ''}</div></div>` : ''}
+    <div class="about-acts">
+      <button class="sheet-btn" onclick="closeAbout();shareApp()"><span aria-hidden="true">🔗</span>اشتراک‌گذاری</button>
+      <button class="sheet-btn" onclick="closeAbout();showQR()"><span aria-hidden="true">📱</span>QR کد</button>
+    </div>
+    <button class="modal-close" onclick="closeAbout()">بستن</button>
+    <a class="footer-admin" href="team.html">👥 ورود همکاران</a>`;
+}
+function openAbout() {
+  closeMore();
+  const box = document.getElementById('aboutBox');
+  box.innerHTML = aboutHTML();
+  box.scrollTop = 0;
+  document.getElementById('aboutOverlay').classList.add('open');
+}
+function closeAbout() { document.getElementById('aboutOverlay').classList.remove('open'); }
+
+/* ══════════════════════════════════════════
+   QUICK JUMP
+══════════════════════════════════════════ */
+function jumpTo(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+
+/* ══════════════════════════════════════════
+   FONT SIZE + sticky offsets
+══════════════════════════════════════════ */
+const FS_LEVELS = [1, 1.15, 1.3];
+let fsIdx = 0;
+try { fsIdx = Math.min(FS_LEVELS.length - 1, Math.max(0, +localStorage.getItem('caravan-fs') || 0)); } catch(e) {}
+
+function updateSticky() {
+  const header = document.querySelector('.header');
+  const tabs = document.querySelector('.tabs-wrap');
+  if (!header || !tabs) return;
+  tabs.style.top = header.offsetHeight + 'px';
+  document.documentElement.style.setProperty('--stick', (header.offsetHeight + tabs.offsetHeight + 12) + 'px');
+}
+function applyFs() {
+  document.documentElement.style.setProperty('--fs', FS_LEVELS[fsIdx]);
+  document.getElementById('fsBtn').textContent = ['A', 'A+', 'A++'][fsIdx];
+  try { localStorage.setItem('caravan-fs', fsIdx); } catch(e) {}
+  updateSticky();
+}
+/* قلم: وزیرمتن (پیش‌فرض) یا استعداد — هر دو داخل برنامه (fonts/) و بدون اینترنت */
+const FONTS = { vazir: ['وزیر', "'Vazirmatn', sans-serif"], estedad: ['استعداد', "'Estedad', 'Vazirmatn', sans-serif"] };
+let fontId = 'vazir';
+try { if (FONTS[localStorage.getItem('caravan-font')]) fontId = localStorage.getItem('caravan-font'); } catch(e) {}
+function applyFont() {
+  document.documentElement.style.setProperty('--font', FONTS[fontId][1]);
+  try { localStorage.setItem('caravan-font', fontId); } catch(e) {}
+  if (document.fonts) document.fonts.ready.then(updateSticky);
+}
+applyFont();
+function renderView() {
+  document.getElementById('vwFs').innerHTML = ['معمولی', 'بزرگ', 'خیلی بزرگ'].map((l, i) =>
+    `<button class="${i === fsIdx ? 'on' : ''}" onclick="fsIdx=${i};applyFs();renderView()" style="font-family:var(--font);font-size:${14 * FS_LEVELS[i]}px;font-weight:800">${l}</button>`).join('');
+  document.getElementById('vwFont').innerHTML = Object.entries(FONTS).map(([id, [l, fam]]) =>
+    `<button class="${id === fontId ? 'on' : ''}" onclick="fontId='${id}';applyFont();renderView()" style="font-family:${fam.replace(/"/g, '&quot;')}"><b style="font-size:17px">${l}</b><small style="font-family:inherit">همیار کاروان ۱۲۳۴</small></button>`).join('');
+}
+function openView() { renderView(); document.getElementById('viewOverlay').classList.add('open'); }
+function closeView() { document.getElementById('viewOverlay').classList.remove('open'); }
+document.getElementById('viewOverlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeView(); });
+document.getElementById('fsBtn').addEventListener('click', openView);
+window.addEventListener('resize', updateSticky);
+window.addEventListener('load', updateSticky);
+
+/* ══════════════════════════════════════════
+   TABS
+══════════════════════════════════════════ */
+function switchTab(cityId, silent) {
+  homeCityId = cityId;
+  cityPicked = true;
+  try { sessionStorage.setItem('caravan-city', cityId); } catch(e) {}
+  renderHome();
+  if (!silent) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function handleTabKey(e, cityId) {
+  const tabs = Array.from(document.querySelectorAll('.tab'));
+  const idx = tabs.findIndex(t => t.id === 'tab-' + cityId);
+  if (e.key === 'ArrowRight' && idx > 0) { tabs[idx-1].click(); tabs[idx-1].focus(); }
+  if (e.key === 'ArrowLeft' && idx < tabs.length-1) { tabs[idx+1].click(); tabs[idx+1].focus(); }
+}
+
+/* چرخ ماوس روی هر جای صفحه‌ی تیره (نه فقط روی خود پنجره) پنجره‌ی باز را اسکرول کند — در مانیتور پهن پنجره باریک و وسط صفحه است */
+document.addEventListener('wheel', e => {
+  const ov = e.target.closest && e.target.closest('.overlay.open');
+  if (!ov) return;
+  const m = ov.querySelector('.modal');
+  if (m && !m.contains(e.target)) { m.scrollTop += e.deltaY; e.preventDefault(); }
+}, { passive: false });
+function openMore() {
+  document.getElementById('moreInstall').style.display = deferredPrompt ? 'flex' : 'none';
+  document.getElementById('moreZy').style.display = typeof zyVisible === 'function' && zyVisible() ? 'flex' : 'none';
+  document.getElementById('moreOverlay').classList.add('open');
+}
+function closeMore() { document.getElementById('moreOverlay').classList.remove('open'); }
+document.getElementById('moreOverlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeMore(); });
+
+/* ══════════════════════════════════════════
+   EMERGENCY accordion
+══════════════════════════════════════════ */
+function toggleEmergency() {
+  const el = document.getElementById('emergency');
+  const btn = document.getElementById('emergencyBtn');
+  const body = document.getElementById('eBody');
+  const open = el.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open);
+  body.setAttribute('aria-hidden', !open);
+}
+
+/* ══════════════════════════════════════════
+   COPY
+══════════════════════════════════════════ */
+function phoneHTML(num) {
+  return `<button type="button" class="c-phone" dir="ltr" onclick="copyNum('${num}',this)" aria-label="کپی شماره ${num}" title="لمس برای کپی">${num}${COPY_ICON}</button>`;
+}
+function copyNum(num, btn) {
+  navigator.clipboard.writeText(num).then(() => {
+    btn.classList.add('done');
+    showToast('شماره کپی شد ✅');
+    setTimeout(() => btn.classList.remove('done'), 2200);
+  }).catch(() => showToast('خطا در کپی'));
+}
+
+/* ══════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════ */
+function showToast(msg, ms = 2400) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._tid);
+  t._tid = setTimeout(() => t.classList.remove('show'), ms);
+}
+
+/* ══════════════════════════════════════════
+   SEARCH
+══════════════════════════════════════════ */
+const searchInput = document.getElementById('searchInput');
+const searchClear = document.getElementById('searchClear');
+const searchResults = document.getElementById('searchResults');
+const srBody = document.getElementById('srBody');
+
+function getAllContacts() {
+  const list = [];
+  CARAVAN_DATA.cities.forEach(city => {
+    if (city.hidden && !SHOW_HIDDEN) return;
+    (city.places || []).forEach(p => (p.contacts || []).forEach(c => {
+      list.push({ ...c, cityName: city.name, sectionTitle: p.title });
+    }));
+    ['hq','clinic','consulate'].forEach(sec => {
+      if (!city[sec]) return;
+      (city[sec].contacts || []).forEach(c => {
+        list.push({ ...c, cityName: city.name, sectionTitle: city[sec].title });
+      });
+    });
+    (city.hotels || []).forEach(hotel => {
+      (hotel.contacts || []).forEach(c => {
+        list.push({ ...c, cityName: city.name, sectionTitle: hotel.name });
+      });
+    });
+  });
+  const bs = CARAVAN_DATA.besat;
+  if (bs && (bs.enabled || SHOW_HIDDEN)) Object.entries(bs.contacts || {}).forEach(([cid, cl]) => {
+    const city = CARAVAN_DATA.cities.find(c => c.id === cid);
+    if (!city || (city.hidden && !SHOW_HIDDEN)) return;
+    cl.forEach(c => list.push({ ...c, cityName: city.name, sectionTitle: 'بعثه' }));
+  });
+  (CARAVAN_DATA.insurance?.contacts || []).forEach(c => {
+    list.push({ ...c, cityName: 'بیمه مشترک', sectionTitle: CARAVAN_DATA.insurance.title });
+  });
+  (CARAVAN_DATA.transport?.contacts || []).forEach(c => {
+    list.push({ ...c, cityName: 'نقل مشترک', sectionTitle: CARAVAN_DATA.transport.title });
+  });
+  return list;
+}
+
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.trim();
+  searchClear.classList.toggle('show', q.length > 0);
+  if (!q) { searchResults.classList.remove('show'); return; }
+
+  const results = getAllContacts().filter(c =>
+    c.phone.includes(q) || c.role.includes(q) || (c.name && c.name.includes(q)) ||
+    c.cityName.includes(q) || c.sectionTitle.includes(q)
+  );
+
+  const em = typeof emergSearch === 'function' ? emergSearch(q) : '';
+  if (!results.length) {
+    srBody.innerHTML = em || `<div class="sr-empty">نتیجه‌ای پیدا نشد</div>`;
+  } else {
+    srBody.innerHTML = em + results.map(c => {
+      const intl = buildPhone(c.phone, c.countryCode);
+      return `
+      <div class="c-item">
+        ${avatarHTML(c, '👤')}
+        <div class="c-info">
+          <div class="c-role">${c.cityName} · ${c.role}</div>
+          ${phoneHTML(c.phone)}
+          ${c.name ? `<div class="c-name">${c.name}</div>` : ''}
+        </div>
+        <div class="c-acts">
+          <a href="tel:${intl}" class="act act-call" aria-label="تماس">${PHONE_ICON}</a>
+          <a href="https://wa.me/${intl.replace('+','')}" target="_blank" rel="noopener"
+             class="act act-wa" aria-label="واتساپ">${WA_ICON}</a>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  searchResults.classList.add('show');
+});
+
+searchClear.addEventListener('click', () => {
+  searchInput.value = '';
+  searchClear.classList.remove('show');
+  searchResults.classList.remove('show');
+  searchInput.focus();
+});
+
+/* ══════════════════════════════════════════
+   QR CODE (lazy loaded)
+══════════════════════════════════════════ */
+let qrDone = false;
+function showQR() {
+  const url = window.location.href.split('?')[0].split('#')[0];
+  document.getElementById('qrUrl').textContent = url;
+  document.getElementById('qrOverlay').classList.add('open');
+
+  if (!qrDone) {
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+    script.onload = () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      new QRCode(document.getElementById('qrcode'), {
+        text: url, width: 200, height: 200,
+        colorDark: isDark ? '#FFFFFF' : '#0A1F14',
+        colorLight: isDark ? '#133523' : '#FFFFFF',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+      qrDone = true;
+    };
+    document.head.appendChild(script);
+  }
+}
+
+function closeQR() {
+  document.getElementById('qrOverlay').classList.remove('open');
+}
+document.getElementById('qrOverlay').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeQR();
+});
+
+/* ══════════════════════════════════════════
+   SHARE
+══════════════════════════════════════════ */
+function shareApp() {
+  const url = window.location.href.split('?')[0].split('#')[0];
+  if (navigator.share) {
+    navigator.share({
+      title: 'راهنمای کاروان عراق',
+      text: 'اطلاعات تماس ستادها و درمانگاه‌های ایرانی در عراق',
+      url
+    }).catch(() => {});
+  } else {
+    navigator.clipboard.writeText(url).then(() => showToast('لینک کپی شد 🔗'));
+  }
+}
+
+/* ══════════════════════════════════════════
+   PWA INSTALL
+══════════════════════════════════════════ */
+let deferredPrompt;
+const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+
+/* اندروید با مرورگری غیر از Chrome (یا داخل بله/تلگرام/واتس‌اپ): بسته نصبی بعضی مرورگرها
+   را «سپر ایمنی Play» به‌عنوان «برنامه برای اندروید قدیمی» مسدود می‌کند — پیشنهاد باز کردن در Chrome */
+const ua = navigator.userAgent;
+const androidNotChrome = /Android/i.test(ua) && (!/Chrome\/\d+/.test(ua) || /; wv\)|SamsungBrowser|EdgA|OPR|Opera|Firefox|YaBrowser|MiuiBrowser|XiaoMi|UCBrowser|Vivaldi|DuckDuckGo|HeyTap|Huawei|Bale|Telegram|FBAN|Instagram/i.test(ua));
+function openInChrome() {
+  const u = location.href.split('#')[0];
+  location.href = 'intent://' + u.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(u) + ';end';
+  setTimeout(() => {
+    if (document.hidden) return;
+    (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(
+      () => showToast('آدرس کپی شد — Chrome را باز کنید و آدرس را بچسبانید', 4500),
+      () => showToast('Chrome را باز کنید و این آدرس را وارد کنید: ' + u, 6000));
+  }, 1500);
+}
+if (androidNotChrome && !isStandalone) {
+  let closed = false;
+  try { closed = sessionStorage.getItem('chrome-hint') === '0'; } catch (e) {}
+  if (!closed) {
+    const b = document.getElementById('installBanner');
+    b.querySelector('.install-text').innerHTML = '<strong>برای نصب روی گوشی، با Chrome باز کنید</strong>با این مرورگر ممکن است گوشی جلوی نصب را بگیرد';
+    const btn = document.getElementById('installBtn');
+    btn.textContent = 'باز کردن در Chrome';
+    btn.id = 'chromeBtn';
+    btn.onclick = openInChrome;
+    b.insertAdjacentHTML('beforeend', '<button onclick="this.parentNode.classList.remove(\'show\');try{sessionStorage.setItem(\'chrome-hint\',\'0\')}catch(e){}" aria-label="بستن" style="border:none;background:none;font-size:20px;color:var(--dim);cursor:pointer;padding:0 2px">×</button>');
+    b.classList.add('show');
+  }
+}
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  if (isStandalone || androidNotChrome) return;
+  deferredPrompt = e;
+  document.getElementById('installBanner').classList.add('show');
+});
+
+document.getElementById('installBtn')?.addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById('installBanner').classList.remove('show');
+  if (outcome === 'accepted') showToast('برنامه نصب شد ✅');
+});
+
+window.addEventListener('appinstalled', () => {
+  document.getElementById('installBanner').classList.remove('show');
+  showToast('نصب با موفقیت انجام شد ✅');
+});
+
+/* ══════════════════════════════════════════
+   SWIPE to change city
+══════════════════════════════════════════ */
+let touchStartX = 0, touchStartY = 0, touchIgnore = false;
+document.addEventListener('touchstart', e => {
+  touchStartX = e.changedTouches[0].clientX;
+  touchStartY = e.changedTouches[0].clientY;
+  touchIgnore = !!e.target.closest('input, textarea, select, .hotel-dropdown, .modal, .card-modal, .search-results, .hslides, .city-chips, #foodView, #mapView, #besatView, #pageView');
+}, { passive: true });
+document.addEventListener('touchend', e => {
+  if (touchIgnore) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) < 110 || Math.abs(dx) < Math.abs(dy) * 2.5) return;
+  const ids = homeCities().map(c => c.id), i = ids.indexOf(homeCity().id);
+  if (dx < 0 && i < ids.length - 1) switchTab(ids[i + 1]); // swipe left → next
+  if (dx > 0 && i > 0) switchTab(ids[i - 1]);              // swipe right → prev
+}, { passive: true });
+
+/* ══════════════════════════════════════════
+   SERVICE WORKER — auto-update
+══════════════════════════════════════════ */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', async () => {
+    try {
+      const reg = await navigator.serviceWorker.register('./sw.js');
+
+      /* وقتی SW جدیدی نصب شد، فعالش کن */
+      reg.addEventListener('updatefound', () => {
+        const newWorker = reg.installing;
+        if (navigator.serviceWorker.controller) window.__swUpdating = true;
+        newWorker.addEventListener('statechange', () => {
+          if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+            window.__swUpdating = true;   /* صفحه به‌زودی تازه می‌شود؛ پنجره‌های خودکار (مثل دعوت بله) صبر کنند */
+            newWorker.postMessage('SKIP_WAITING');
+          }
+        });
+      });
+
+      /* وقتی SW عوض شد، صفحه را reload کن */
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!refreshing) { refreshing = true; window.location.reload(); }
+      });
+
+      /* بررسی دستی آپدیت در هر بار باز شدن */
+      reg.update().catch(() => {});
+      warmMediaCache();
+    } catch(e) {}
+  });
+}
+
+/* ══════════════════════════════════════════
+   OFFLINE: نقشه‌ها و تصاویر را از قبل در گوشی ذخیره کن
+══════════════════════════════════════════ */
+function mediaUrls() {
+  const urls = new Set();
+  const addC = list => (list || []).forEach(c => c && c.photo && urls.add(c.photo));
+  addC(CARAVAN_DATA.insurance && CARAVAN_DATA.insurance.contacts);
+  addC(CARAVAN_DATA.transport && CARAVAN_DATA.transport.contacts);
+  if (siteBannerData()) urls.add(siteBannerData().image);
+  (((CARAVAN_DATA.site || {}).layout || {}).slides || []).forEach(x => x.image && urls.add(x.image));
+  const ic = (CARAVAN_DATA.site || {}).icon;
+  if (ic) ['i192', 'i512', 'mask', 'apple'].forEach(k => ic[k] && urls.add(ic[k]));
+  const bs = CARAVAN_DATA.besat;
+  if (bs) {
+    [bs.logo, bs.emblem, ...Object.values(bs.posters || {})].forEach(u => u && urls.add(u));
+    Object.values(bs.cities || {}).forEach(list => list.forEach(p => p.poster && urls.add(p.poster)));
+  }
+  CARAVAN_DATA.cities.forEach(city => {
+    if (city.hidden && !SHOW_HIDDEN) return;
+    if (city.map && city.map.image) urls.add(city.map.image);
+    if (city.heroImage) urls.add(city.heroImage);
+    if (city.hqBanner) urls.add(city.hqBanner);
+    ['hq', 'clinic', 'consulate'].forEach(k => city[k] && addC(city[k].contacts));
+    (city.places || []).forEach(p => addC(p.contacts));
+    (city.hotels || []).forEach(h => { hotelImages(h).forEach(u => urls.add(u)); addC(h.contacts); });
+  });
+  return [...urls].filter(u => u && !u.startsWith('data:')).map(u => new URL(u, location.href).href);
+}
+function warmMediaCache() {
+  if (!('serviceWorker' in navigator) || !navigator.onLine) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  navigator.serviceWorker.ready.then(reg => {
+    if (reg.active) reg.active.postMessage({ type: 'warm', urls: mediaUrls() });
+  }).catch(() => {});
+}
+
+/* ══════════════════════════════════════════
+   BOOT
+══════════════════════════════════════════ */
+render();
+applyFs();
+foodRestore();
+showSplash(new URLSearchParams(location.search).has('splash'));
+</script>
+</body>
+</html>

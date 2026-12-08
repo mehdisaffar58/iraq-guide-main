@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://188-121-118-223.nip.io" crossorigin>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پنل مدیریت | راهنمای کاروان عراق</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <style>
+    :root {
+      --gold:#2E7D5E; --gold-l:#3A9B74; --gold-dim:rgba(46,125,94,.10); --gold-dim2:rgba(46,125,94,.05);
+      --bg:#F0F7F2; --surface:#E2F0E6; --card:#FFFFFF; --card2:#F4FBF6;
+      --text:#0A2A1A; --muted:#3A6B52; --dim:#6B9B7F;
+      --border:rgba(46,125,94,.20); --border-s:rgba(46,125,94,.32);
+      --red:#E74C3C; --red-bg:rgba(231,76,60,.08);
+      --blue:rgba(90,156,245,1); --blue-dim:rgba(90,156,245,.10);
+      --font:'Vazirmatn',sans-serif;
+      --r:14px; --r-sm:9px;
+      --shadow:0 2px 12px rgba(0,0,0,.06);
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    button,input,select,textarea{font-family:var(--font)}
+    body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh}
+
+    /* ── SIDEBAR (منوی کناری جمع‌شونده) ── */
+    :root{--sw:256px;--side-bg:#0F3324;--side-fg:#CFE6D9;--side-dim:#86AE98;--side-hi:rgba(255,255,255,.08);--side-on:#E4F3EA;--side-on-fg:#0F3324}
+    body.side-mini{--sw:72px}
+    body{padding-inline-start:var(--sw);transition:padding .2s}
+    .side{position:fixed;inset-block:0;inset-inline-start:0;width:var(--sw);z-index:150;background:var(--side-bg);color:var(--side-fg);
+      display:flex;flex-direction:column;transition:width .2s,transform .2s;overflow:hidden}
+    .side svg,.topbar svg{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .side-brand{display:flex;align-items:center;gap:11px;padding:16px 16px 14px;border-bottom:1px solid rgba(255,255,255,.08);min-height:64px}
+    .topbar-icon{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#3A9B74,#2E7D5E);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .topbar-icon svg{width:22px;height:22px}
+    .side-bt{min-width:0}
+    .topbar-title{font-size:14.5px;font-weight:800;color:#fff;white-space:nowrap}
+    .topbar-sub{font-size:11px;color:var(--side-dim);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .side-nav{flex:1;overflow-y:auto;overflow-x:hidden;padding:6px 10px 12px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
+    .side-h{font-size:11px;font-weight:700;color:var(--side-dim);padding:12px 10px 4px;white-space:nowrap;letter-spacing:.2px}
+    .tab-btn,.side-link{display:flex;align-items:center;gap:12px;width:100%;padding:7px 12px;margin:1px 0;border:none;border-radius:10px;background:transparent;
+      color:var(--side-fg);font-family:var(--font);font-size:13.5px;font-weight:600;cursor:pointer;text-align:start;text-decoration:none;white-space:nowrap;min-height:38px;transition:background .15s,color .15s}
+    .tab-btn:hover,.side-link:hover{background:var(--side-hi);color:#fff}
+    .tab-btn.active{background:var(--side-on);color:var(--side-on-fg);font-weight:800}
+    .tab-btn:focus-visible,.side-link:focus-visible,.topbar button:focus-visible{outline:2px solid #7FD3AE;outline-offset:2px}
+    .side-foot{padding:6px 10px 10px;border-top:1px solid rgba(255,255,255,.08)}
+    .side-link{font-size:13px;color:var(--side-dim)}
+    .side-col svg{transform:none;transition:transform .2s}
+    body.side-mini .side-col svg{transform:scaleX(-1)}
+    body.side-mini .side .nl,body.side-mini .side-bt{display:none}
+    body.side-mini .side-h{font-size:0;padding:10px 0 4px;margin:0 12px;border-top:1px solid rgba(255,255,255,.08)}
+    body.side-mini .side-h:first-child{border-top:0}
+    body.side-mini .tab-btn,body.side-mini .side-link{justify-content:center;padding:7px 0}
+    body.side-mini .side-brand{justify-content:center;padding-inline:0}
+    .ab{display:none;font-style:normal}
+    body.side-mini .ab{display:block;font-size:9.5px;font-weight:700;line-height:1;margin-top:3px}
+    body.side-mini .tab-btn:has(.ab){flex-direction:column;gap:0}
+    .side-dim{display:none}
+
+    /* ── TOP BAR ── */
+    .topbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(6px);border-bottom:1px solid var(--border);
+      padding:10px 24px;display:flex;align-items:center;gap:10px;min-height:62px}
+    .tb-title{font-size:17px;font-weight:800;color:var(--text);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:9px}
+    .tb-title svg{color:var(--gold);width:22px;height:22px}
+    .tb-search{display:flex;align-items:center;gap:8px;min-width:240px;padding:8px 12px;border:1px solid var(--border-s);border-radius:10px;background:var(--bg);
+      color:var(--dim);font-family:var(--font);font-size:13px;cursor:pointer;min-height:40px}
+    .tb-search .nl{flex:1;text-align:start}
+    .tb-search kbd{font-family:var(--font);font-size:10.5px;direction:ltr;border:1px solid var(--border-s);border-radius:5px;padding:0 5px;background:var(--card);color:var(--muted)}
+    .tb-search:hover,.tb-btn:hover,.tb-ico:hover{border-color:var(--gold);color:var(--gold)}
+    .tb-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border:1px solid var(--border-s);border-radius:10px;background:var(--card);color:var(--gold);
+      font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer;min-height:40px;white-space:nowrap}
+    .tb-ico{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border-s);border-radius:10px;background:var(--card);color:var(--muted);cursor:pointer;flex-shrink:0}
+    .tb-menu{display:none}
+    .page{max-width:900px}
+    @media(max-width:1100px){.tb-search{min-width:0}.tb-search .nl,.tb-search kbd{display:none}}
+    @media(max-width:900px){
+      body,body.side-mini{padding-inline-start:0;--sw:270px}
+      .side{transform:translateX(100%);box-shadow:none}
+      body.side-open .side{transform:none;box-shadow:-8px 0 30px rgba(0,0,0,.25)}
+      body.side-open .side-dim{display:block;position:fixed;inset:0;z-index:140;background:rgba(10,30,20,.45)}
+      body.side-mini .side .nl,body.side-mini .side-bt{display:revert}
+      body.side-mini .side-h{font-size:11px;padding:14px 10px 5px;margin:0;border:0}
+      body.side-mini .tab-btn,body.side-mini .side-link{justify-content:flex-start;padding:7px 12px}
+      body.side-mini .ab{display:none}body.side-mini .tab-btn:has(.ab){flex-direction:row;gap:12px}
+      .side-col{display:none}
+      .tb-menu{display:inline-flex}
+      .topbar{padding:8px 12px;gap:8px;min-height:56px}
+      .tb-title{font-size:15px}
+    }
+    @media(max-width:600px){.tb-btn .nl,.pub-btn .nl{display:none}.tb-btn,.pub-btn{padding:8px 10px}.tb-title svg{display:none}}
+    @media(prefers-reduced-motion:reduce){.side,body{transition:none}}
+    .save-btn{
+      padding:9px 20px;background:linear-gradient(135deg,var(--gold),var(--gold-l));
+      color:#fff;border:none;border-radius:9px;font-family:var(--font);
+      font-size:12.5px;font-weight:700;cursor:pointer;
+      box-shadow:0 2px 10px rgba(46,125,94,.3);transition:opacity .2s;white-space:nowrap;
+    }
+    .save-btn:hover{opacity:.88}
+
+    /* ── TABS ── */
+    .grp-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 14px}
+    @media(max-width:560px){.grp-bar{grid-template-columns:repeat(2,1fr)}}
+    .grp-bar button{padding:10px 6px;border-radius:12px;border:1px solid var(--border-s);background:var(--card);color:var(--text);cursor:pointer;
+      font-family:var(--font);font-size:14px;font-weight:800;line-height:1.6}
+    .grp-bar button small{display:block;font-size:11px;font-weight:500;opacity:.75}
+    .grp-bar button.on{background:var(--gold);border-color:var(--gold);color:#fff}
+    #tab-general [data-grp]:not(.grp-on){display:none}
+    .tab-badge{
+      display:inline-flex;align-items:center;justify-content:center;
+      width:17px;height:17px;border-radius:50%;background:var(--gold);
+      color:#fff;font-size:9px;font-weight:800;margin-right:5px;
+    }
+
+    /* ── PAGE ── */
+    .page{display:none;padding:20px;max-width:820px;margin:0 auto;padding-bottom:120px}
+    .page.active{display:block}
+
+    /* ── SECTION CARD ── */
+    .sec-card{
+      background:var(--card);border:1px solid var(--border);
+      border-radius:var(--r);margin-bottom:14px;overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+    .sec-card-head{
+      display:flex;align-items:center;gap:10px;
+      padding:13px 16px;cursor:pointer;user-select:none;
+      background:linear-gradient(135deg,var(--card),var(--card2));
+      border-bottom:1px solid var(--border);
+    }
+    .sec-card-head.no-toggle{cursor:default}
+    .sec-head-icon{
+      width:36px;height:36px;border-radius:9px;
+      display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;
+    }
+    .ico-hq{background:rgba(46,125,94,.12)}
+    .ico-clinic{background:rgba(46,125,94,.12)}
+    .ico-consulate{background:rgba(184,50,50,.12)}
+    .ico-hotel{background:rgba(180,140,60,.15)}
+    .ico-ins{background:rgba(90,156,245,.12)}
+    .ico-gen{background:rgba(46,125,94,.12)}
+    .sec-head-info{flex:1}
+    .sec-head-title{font-size:13.5px;font-weight:700;color:var(--text)}
+    .sec-head-sub{font-size:10.5px;color:var(--dim);margin-top:2px}
+    .sec-chevron{font-size:11px;color:var(--dim);transition:transform .25s;flex-shrink:0}
+    .sec-card.open .sec-chevron{transform:rotate(180deg)}
+    .sec-body{display:none;border-top:1px solid var(--border)}
+    .sec-card.open .sec-body{display:block}
+
+    /* ── FIELD ── */
+    .field{padding:12px 16px;border-bottom:1px solid var(--border)}
+    .field:last-child{border-bottom:none}
+    .field-label{font-size:10.5px;color:var(--dim);font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:5px}
+    input[type="text"],input[type="tel"],input[type="password"]{
+      font-family:var(--font);font-size:13px;color:var(--text);
+      background:var(--bg);border:1px solid var(--border-s);
+      border-radius:8px;padding:9px 12px;outline:none;transition:border-color .2s;
+    }
+    input:focus{border-color:var(--gold)}
+    .input-full{width:100%}
+    .input-phone{direction:ltr;text-align:left;width:160px;font-weight:700;letter-spacing:.5px}
+    .input-role{flex:1;min-width:140px}
+    .input-name{width:160px}
+
+    /* ── CONTACTS ── */
+    .contact-row{
+      display:flex;gap:7px;align-items:center;
+      padding:9px 16px;border-bottom:1px solid var(--border);
+      background:rgba(46,125,94,.015);
+    }
+    .contact-row:last-child{border-bottom:none}
+    .row-num{
+      width:22px;height:22px;border-radius:6px;background:var(--gold);
+      color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;
+      justify-content:center;flex-shrink:0;
+    }
+    .empty-msg{padding:12px 16px;font-size:12px;color:var(--dim);font-style:italic}
+    .add-row-btn{
+      margin:10px 16px 12px;padding:9px 16px;
+      background:var(--gold-dim);border:1px dashed var(--border-s);
+      border-radius:8px;font-family:var(--font);font-size:12px;
+      font-weight:600;color:var(--gold);cursor:pointer;width:calc(100% - 32px);
+      transition:background .2s;
+    }
+    .add-row-btn:hover{background:rgba(46,125,94,.15)}
+    .del-btn{
+      width:30px;height:30px;border:1px solid rgba(231,76,60,.3);
+      border-radius:7px;background:var(--red-bg);color:var(--red);
+      cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;
+    }
+    .del-btn:hover{background:rgba(231,76,60,.18)}
+
+    /* ── HOTEL ENTRY ── */
+    .hotel-entry-head{cursor:pointer}
+    .hotel-thumb-a{width:36px;height:36px;border-radius:8px;object-fit:cover;flex-shrink:0;border:1px solid var(--border-s);background:var(--bg);
+      display:flex;align-items:center;justify-content:center;font-size:16px}
+    .hotel-meta{font-size:10.5px;color:var(--dim);font-weight:500;margin-top:2px}
+    .hotel-ctl{display:flex;gap:4px;flex-shrink:0}
+    .hotel-ctl button{width:30px;height:30px;border:1px solid var(--border-s);border-radius:7px;background:var(--card);cursor:pointer;font-size:12px;color:var(--muted)}
+    .hotel-ctl .del-btn{border-color:rgba(231,76,60,.3);color:var(--red);background:var(--red-bg)}
+    .hotel-chev{font-size:11px;color:var(--dim);transition:transform .2s;flex-shrink:0}
+    .hotel-entry.open .hotel-chev{transform:rotate(180deg)}
+    .hotel-entry.open{outline:2px solid var(--gold-dim);background:var(--card)}
+    .hotel-body{display:none}
+    .hotel-entry.open .hotel-body{display:block}
+    .hotel-entry.hide{display:none}
+    .hotel-tools{display:flex;gap:8px;padding:10px 16px 0}
+    .hotel-tools input{flex:1;min-width:0}
+    .hotel-tools .add-row-btn{margin:0;width:auto;white-space:nowrap}
+    .hotel-entry{
+      border-bottom:1px solid var(--border);background:rgba(180,140,60,.02);
+    }
+    .hotel-entry:last-child{border-bottom:none}
+    .hotel-entry-head{
+      display:flex;align-items:center;gap:9px;padding:11px 16px;
+      background:rgba(180,140,60,.05);border-bottom:1px solid var(--border);
+    }
+    .hotel-num{
+      width:22px;height:22px;border-radius:6px;background:#B48C3C;
+      color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;
+      justify-content:center;flex-shrink:0;
+    }
+    .hotel-entry-name{flex:1;font-size:12.5px;font-weight:700;color:var(--text)}
+    .hotel-fields{padding:12px 16px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--border)}
+    .hotel-phones-section{padding:10px 16px 12px}
+    .hotel-phones-title{font-size:10.5px;color:var(--dim);font-weight:600;margin-bottom:7px}
+    .phone-row{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+
+    /* ── OUTPUT ── */
+    textarea{
+      width:100%;height:360px;background:#0E2A1C;color:#C8F0DC;
+      border:1px solid rgba(46,125,94,.3);border-radius:9px;
+      font-family:var(--font);font-size:11.5px;padding:12px;
+      resize:vertical;outline:none;direction:ltr;
+    }
+
+    /* ── TOAST ── */
+    .toast{
+      position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+      background:var(--text);color:#fff;border-radius:100px;
+      padding:9px 20px;font-size:12.5px;font-weight:700;
+      opacity:0;transition:all .3s;z-index:999;white-space:nowrap;
+    }
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+    /* ── INFO BOX ── */
+    .info-box{
+      background:var(--gold-dim);border:1px solid var(--border-s);border-radius:var(--r-sm);
+      padding:12px 14px;margin-bottom:14px;font-size:12px;color:var(--muted);line-height:1.85;
+    }
+    .info-box strong{color:var(--gold);display:block;font-size:12.5px;font-weight:700;margin-bottom:3px}
+
+
+    /* ── SITE TEXT EDITORS ── */
+    .footer-row{display:flex;gap:7px;align-items:flex-start;padding:10px 16px;border-bottom:1px solid var(--border)}
+    .footer-row select{border:1px solid var(--border-s);border-radius:8px;padding:9px 6px;font-family:var(--font);font-size:12px;background:var(--bg);width:112px;flex-shrink:0}
+    .footer-row textarea{flex:1;height:auto;min-height:56px;background:var(--bg);color:var(--text);
+      border:1px solid var(--border-s);border-radius:8px;font-family:var(--font);font-size:13px;direction:rtl;padding:9px 12px;resize:vertical}
+    .footer-div-prev{flex:1;text-align:center;color:var(--dim);padding:9px 0;letter-spacing:3px}
+    .footer-btns{display:flex;flex-direction:column;gap:4px}
+    .footer-btns button{width:30px;height:26px;border:1px solid var(--border-s);border-radius:6px;background:var(--card);cursor:pointer;font-size:11px;color:var(--muted)}
+    .footer-btns button.del{border-color:rgba(231,76,60,.3);color:var(--red);background:var(--red-bg)}
+    .view-btn{padding:9px 14px;border:1px solid var(--border-s);border-radius:9px;background:var(--card);color:var(--gold);
+      font-family:var(--font);font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+
+    /* ── CITY HERO IMAGE ── */
+    .hero-pick{display:flex;flex-direction:column;gap:10px}
+    .hero-focus-wrap{position:relative;display:inline-block;max-width:100%;cursor:crosshair;border-radius:10px;overflow:hidden;border:1px solid var(--border-s);line-height:0}
+    .hero-focus-wrap img{max-width:100%;max-height:260px;display:block}
+    .hero-dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid #fff;
+      background:rgba(46,125,94,.55);box-shadow:0 0 0 2px rgba(0,0,0,.45);pointer-events:none}
+    .hero-prev{aspect-ratio:16/7;border-radius:12px;border:1px solid var(--border-s);background-size:cover;background-repeat:no-repeat;
+      display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:22px;text-shadow:0 2px 10px rgba(0,0,0,.6);position:relative}
+    .hero-prev::before{content:'';position:absolute;inset:0;border-radius:12px;background:linear-gradient(180deg,rgba(10,40,28,.35),rgba(10,40,28,.70))}
+    .hero-prev span{position:relative}
+    .hero-btns{display:flex;gap:8px}
+    .hero-btns label{flex:1;text-align:center;padding:10px;border:1.5px dashed var(--border-s);border-radius:9px;background:var(--gold-dim2);color:var(--gold);font-weight:700;font-size:12.5px;cursor:pointer}
+
+    /* ── HOTEL GALLERY ── */
+    .gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+    .gal-item{position:relative;border:1px solid var(--border-s);border-radius:10px;overflow:hidden;background:var(--bg);aspect-ratio:1}
+    .gal-item img{width:100%;height:100%;object-fit:cover;display:block}
+    .gal-num{position:absolute;top:4px;right:4px;background:var(--gold);color:#fff;border-radius:6px;font-size:10px;font-weight:800;padding:1px 6px}
+    .gal-ctl{position:absolute;bottom:0;left:0;right:0;display:flex;background:rgba(0,0,0,.55)}
+    .gal-ctl button{flex:1;border:none;background:transparent;color:#fff;font-size:12px;padding:5px 0;cursor:pointer}
+    .gal-ctl .x{color:#ff8a80}
+    .gal-add{aspect-ratio:1;border:1.5px dashed var(--border-s);border-radius:10px;background:var(--gold-dim2);color:var(--gold);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;font-size:22px;font-weight:700}
+    .gal-add span{font-size:11px;font-weight:600}
+
+    /* ── PHOTO PICK ── */
+    .photo-cell{position:relative;flex-shrink:0}
+    .photo-btn{width:42px;height:42px;border-radius:10px;border:1.5px dashed var(--border-s);background:var(--bg);
+      display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;font-size:18px}
+    .photo-btn img{width:100%;height:100%;object-fit:cover;display:block}
+    .photo-x{position:absolute;top:-7px;left:-7px;width:20px;height:20px;border-radius:50%;border:none;
+      background:var(--red);color:#fff;font-size:10px;cursor:pointer;line-height:1}
+    .ico-clinic{background:rgba(211,47,47,.12)}
+
+    /* ── PUBLISH / LOCK ── */
+    .pub-btn{padding:9px 18px;background:#1B5FA8;color:#fff;border:none;border-radius:10px;font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;min-height:40px}
+    .pub-btn:hover{background:#174F8C}
+    .pub-btn:disabled{opacity:.6;cursor:wait}
+    .lock-btn{width:36px;height:36px;border:1px solid var(--border-s);border-radius:9px;background:var(--card);cursor:pointer;font-size:15px}
+    .lock-overlay{position:fixed;inset:0;z-index:2000;background:var(--bg);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 16px}
+    .lock-overlay.show{display:flex}
+    .lock-box{background:var(--card);border:1px solid var(--border-s);border-radius:var(--r);padding:22px;max-width:460px;width:100%;box-shadow:var(--shadow)}
+    .lock-box h2{font-size:16px;font-weight:800;margin-bottom:6px}
+    .lock-box p,.lock-box li{font-size:12px;color:var(--muted);line-height:1.9}
+    .lock-box ol{padding-right:18px;margin:8px 0 12px}
+    .lock-box a{color:var(--gold);font-weight:700}
+    .lock-box .field{padding:6px 0;border:none}
+    .lock-box input{width:100%}
+    .lock-err{color:var(--red);font-size:12px;min-height:18px;margin:6px 0}
+    .lock-link{background:none;border:none;color:var(--dim);font-family:var(--font);font-size:11.5px;cursor:pointer;margin-top:10px;text-decoration:underline}
+    @media(max-width:600px){.save-btn{padding:9px 10px;font-size:11.5px}}
+    @media(max-width:600px){
+      .hide-sm{display:none}
+      .contact-row{flex-wrap:wrap}
+      .input-name{width:100%}
+      .input-phone{width:140px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOCK / SETUP -->
+<div class="lock-overlay show" id="lockOverlay">
+  <div class="lock-box">
+    <div id="lockLoading"><p>در حال بررسی...</p></div>
+
+    <div id="lockUnlock" style="display:none">
+      <h2>🔐 ورود به پنل مدیریت</h2>
+      <p>رمز مدیریت را وارد کنید.</p>
+      <div class="field"><input type="password" id="unlockPass" placeholder="رمز مدیریت" onkeydown="if(event.key==='Enter')doUnlock()"></div>
+      <div class="lock-err" id="unlockErr"></div>
+      <button class="save-btn" style="width:100%" onclick="doUnlock()">ورود</button>
+      <button class="lock-link" onclick="showSetup()">رمز را فراموش کرده‌ام / می‌خواهم دوباره تنظیم کنم</button>
+      <button class="lock-link" style="display:block;margin-top:14px;font-weight:800" onclick="lockShow('lockStaff')">👥 ورود همکاران (با کد ملی)</button>
+      <a class="lock-link" style="display:block;margin-top:10px;font-weight:800;text-decoration:none" href="https://hamyar-team.hamyar-karevan.workers.dev/go/team" target="_blank" rel="noopener">🏨 سامانه پایش خدمات (مدیر ثابت، مدیر منطقه، مدیر سامانه)</a>
+      <a class="lock-link" style="display:block;margin-top:10px;text-decoration:none" href="./">🏠 بازگشت به برنامه</a>
+    </div>
+
+    <div id="lockStaff" style="display:none">
+      <h2>👥 ورود همکاران</h2>
+      <p>کد ملی خود و رمزی را که مدیر برایتان گذاشته وارد کنید.</p>
+      <div class="field"><input type="text" id="staffUser" dir="ltr" inputmode="numeric" maxlength="12" autocomplete="username" placeholder="کد ملی (۱۰ رقم)"></div>
+      <div class="field"><input type="password" id="staffPass" autocomplete="current-password" placeholder="رمز" onkeydown="if(event.key==='Enter')staffLogin()"></div>
+      <div class="lock-err" id="staffErr"></div>
+      <button class="save-btn" style="width:100%" id="staffBtn" onclick="staffLogin()">ورود</button>
+      <button class="lock-link" onclick="lockShow('lockForgot')">رمز را فراموش کرده‌ام</button>
+      <button class="lock-link" style="display:block" onclick="lockShow('lockUnlock')">ورود مدیر اصلی (با رمز مدیریت)</button>
+    </div>
+
+    <div id="lockForgot" style="display:none">
+      <h2>🔑 فراموشی رمز</h2>
+      <p>کد ملی خود را بنویسید. درخواست شما برای مدیر فرستاده می‌شود و او یک <b>رمز موقت</b> به شما می‌دهد. با رمز موقت وارد شوید؛ برنامه از شما می‌خواهد رمز تازه‌ای بگذارید.</p>
+      <div class="field"><input type="text" id="forgotUser" dir="ltr" inputmode="numeric" maxlength="12" placeholder="کد ملی (۱۰ رقم)" onkeydown="if(event.key==='Enter')staffForgot()"></div>
+      <div class="lock-err" id="forgotErr"></div>
+      <div id="forgotOk" style="display:none;padding:10px 12px;border-radius:10px;background:#e6f4ec;color:#1f6f50;line-height:1.9;margin-bottom:10px"></div>
+      <button class="save-btn" style="width:100%" id="forgotBtn" onclick="staffForgot()">ارسال درخواست به مدیر</button>
+      <button class="lock-link" onclick="lockShow('lockStaff')">بازگشت به ورود</button>
+    </div>
+
+    <div id="lockChange" style="display:none">
+      <h2>🔑 تغییر رمز</h2>
+      <p id="changeWhy">رمز فعلی و رمز تازه را بنویسید.</p>
+      <div class="field"><input type="password" id="chOld" autocomplete="current-password" placeholder="رمز فعلی (یا رمز موقتی که مدیر داده)"></div>
+      <div class="field"><input type="password" id="chNew" autocomplete="new-password" placeholder="رمز تازه (حداقل ۸ حرف)"></div>
+      <div class="field"><input type="password" id="chNew2" autocomplete="new-password" placeholder="تکرار رمز تازه" onkeydown="if(event.key==='Enter')staffChangePass()"></div>
+      <div class="lock-err" id="changeErr"></div>
+      <button class="save-btn" style="width:100%" id="changeBtn" onclick="staffChangePass()">ذخیره رمز تازه</button>
+      <button class="lock-link" id="changeCancel" onclick="lockHide()">انصراف</button>
+    </div>
+
+    <div id="lockSetup" style="display:none">
+      <h2>⚙️ تنظیم اولیه (فقط یک‌بار)</h2>
+      <p>برای اینکه تغییرات مستقیم روی سایت بروند، یک «توکن گیتهاب» لازم است:</p>
+      <ol>
+        <li>این لینک را باز کنید: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">ساخت توکن</a></li>
+        <li>اسم دلخواه بدهید و <b>Expiration</b> را روی بیشترین مدت (یا No expiration) بگذارید.</li>
+        <li>در <b>Repository access</b> گزینه <b>Only select repositories</b> را بزنید و فقط <b>iraq-guide</b> را انتخاب کنید.</li>
+        <li>در <b>Permissions ← Repository permissions</b> مقدار <b>Contents</b> را روی <b>Read and write</b> بگذارید.</li>
+        <li>پایین صفحه <b>Generate token</b> را بزنید و متن توکن را (که با github_pat_ شروع می‌شود) اینجا بچسبانید.</li>
+      </ol>
+      <div class="field"><div class="field-label">توکن گیتهاب</div><input type="password" id="setupToken" dir="ltr" placeholder="github_pat_..."></div>
+      <div class="field"><div class="field-label">یک رمز برای خودتان انتخاب کنید (حداقل ۸ حرف؛ این را به خاطر بسپارید)</div><input type="password" id="setupPass" placeholder="رمز مدیریت"></div>
+      <p>توکن با این رمز رمزنگاری و در مخزن ذخیره می‌شود. بعداً در هر مرورگر یا گوشی فقط با همین رمز وارد می‌شوید و دیگر نیازی به توکن نیست.</p>
+      <div class="lock-err" id="setupErr"></div>
+      <button class="save-btn" style="width:100%" onclick="doSetup()">ذخیره و ورود</button>
+    </div>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<aside class="side" id="side" aria-label="بخش‌های پنل">
+  <div class="side-brand">
+    <div class="topbar-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5a4 4 0 0 0-5 5L4 15l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></div>
+    <div class="side-bt"><div class="topbar-title">پنل مدیریت کاروان</div><div class="topbar-sub">ویرایش داده‌ها و تنظیمات</div></div>
+  </div>
+  <nav class="tabs-bar side-nav">
+      <div class="side-h">محتوای برنامه</div>
+      <button class="tab-btn active" onclick="switchTab('general',this)" title="عمومی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg><span class="nl">عمومی</span></button>
+      <button class="tab-btn" onclick="switchTab('food',this)" title="برنامه غذایی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4.5 3v5.5a2.5 2.5 0 0 0 5 0V3M18 21V3c-2.2 1-3.5 3.4-3.5 7v3H18"/></svg><span class="nl">برنامه غذایی</span></button>
+      <button class="tab-btn" onclick="switchTab('besat',this)" title="بعثه"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5"/></svg><span class="nl">بعثه</span></button>
+      <button class="tab-btn" onclick="switchTab('guide',this)" title="راهنمای زائر"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H20v-5M8 7h8"/></svg><span class="nl">راهنمای زائر</span></button>
+      <button class="tab-btn" onclick="switchTab('zyarat',this)" title="زیارت‌نامه‌ها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M17 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg><span class="nl">زیارت‌نامه‌ها</span></button>
+      <div class="side-h">شهرها</div>
+      <button class="tab-btn" onclick="switchTab('najaf',this)" title="نجف"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21v-7.5a7 7 0 0 1 14 0V21M12 3v3.5M10 21v-3.5a2 2 0 0 1 4 0V21"/></svg><span class="nl">نجف</span><i class="ab">نجف</i></button>
+      <button class="tab-btn" onclick="switchTab('karbala',this)" title="کربلا"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21v-7.5a7 7 0 0 1 14 0V21M12 3v3.5M10 21v-3.5a2 2 0 0 1 4 0V21"/></svg><span class="nl">کربلا</span><i class="ab">کربلا</i></button>
+      <button class="tab-btn" onclick="switchTab('kadhimiya',this)" title="کاظمین"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21v-7.5a7 7 0 0 1 14 0V21M12 3v3.5M10 21v-3.5a2 2 0 0 1 4 0V21"/></svg><span class="nl">کاظمین</span><i class="ab">کاظمین</i></button>
+      <button class="tab-btn" onclick="switchTab('samarra',this)" title="سامراء"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21v-7.5a7 7 0 0 1 14 0V21M12 3v3.5M10 21v-3.5a2 2 0 0 1 4 0V21"/></svg><span class="nl">سامراء</span><i class="ab">سامراء</i></button>
+      <div class="side-h">مدیران و شرکت‌ها</div>
+      <button class="tab-btn" onclick="switchTab('mgr',this)" title="مدیران کاروان"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 12h18M10 12v2h4v-2"/></svg><span class="nl">مدیران کاروان</span></button>
+      <button class="tab-btn" onclick="switchTab('mgrco',this)" title="شرکت‌های مجری و سیاحه"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5l8-2v18M12 8h8v13M2 21h20M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2"/></svg><span class="nl">شرکت‌های مجری و سیاحه</span></button>
+      <button class="tab-btn" onclick="switchTab('lost',this)" title="گمشده‌ها"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="8" r="4"/><path d="M4 21c0-4 3-6 7-6M16 17a3 3 0 1 0 6 0a3 3 0 1 0-6 0M21.2 19.2L23 21"/></svg><span class="nl">گمشده‌ها</span></button>
+      <div class="side-h">بازخورد و آمار</div>
+      <button class="tab-btn" onclick="switchTab('reviews',this)" title="نظرها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M12 7.8l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z"/></svg><span class="nl">نظرها</span></button>
+      <button class="tab-btn" onclick="switchTab('stats',this)" title="آمار و فضای سرور"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg><span class="nl">آمار و فضای سرور</span></button>
+      <div class="side-h">سامانه</div>
+      <button class="tab-btn" data-perm="owner" onclick="switchTab('users',this)" title="کاربران و دسترسی‌ها"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.1a5 5 0 0 1 5.5 4.9"/></svg><span class="nl">کاربران و دسترسی‌ها</span></button>
+      <button class="tab-btn" onclick="switchTab('help',this)" title="راهنمای سامانه"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.5v.4M12 17v.01"/></svg><span class="nl">راهنمای سامانه</span></button>
+      <div class="side-h">میان‌بُرها</div>
+      <a class="side-link" id="team-owner-link" data-perm="owner" href="https://hamyar-team.hamyar-karevan.workers.dev/go/team-owner" onclick="setTimeout(teamHandoff, 1500)" target="_blank" rel="noopener" title="سامانه پایش خدمات در یک صفحه‌ی جدید (پنل مدیریت هم باز می‌ماند)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V6M3 15h18v5M21 15v-2.5A3.5 3.5 0 0 0 17.5 9H11v6"/><circle cx="7" cy="11.5" r="2"/></svg><span class="nl">سامانه پایش خدمات</span></a>
+      <a class="side-link" href="./" onclick="return leaveAdmin()" title="بازگشت به برنامه همیار کاروان"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z"/></svg><span class="nl">بازگشت به برنامه</span></a>
+      <button class="side-link" data-perm="owner" onclick="csOpen()" title="خاموش کردن Codespace (محیط توسعه) تا ساعت رایگان مصرف نشود"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M7 6.3a7 7 0 1 0 10 0"/></svg><span class="nl">خاموشی Codespace</span></button>
+  </nav>
+  <div class="side-foot">
+    <button class="side-link side-col" onclick="sideCollapse()" title="جمع/باز کردن منو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="nl">جمع کردن منو</span></button>
+  </div>
+</aside>
+<div class="side-dim" onclick="sideOpen(false)"></div>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <button class="tb-ico tb-menu" onclick="sideOpen(true)" title="منو" aria-label="باز کردن منو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <h1 class="tb-title" id="tbTitle">عمومی</h1>
+  <button class="tb-search" onclick="adSearchOpen()" title="پیدا کردن هر بخش پنل (میان‌بر: Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg><span class="nl">جستجو در پنل…</span><kbd>Ctrl K</kbd></button>
+  <button class="tb-btn" onclick="openPreview()" title="نمایش تغییرات قبل از انتشار"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span class="nl">پیش‌نمایش</span></button>
+  <button class="pub-btn" id="pubBtn" onclick="publishData()" title="انتشار تغییرات برای همه‌ی کاربران"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span class="nl">انتشار برای کاربران</span></button>
+  <button class="tb-ico" id="staffPassBtn" style="display:none" onclick="staffChangeOpen(false)" title="تغییر رمز"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14.5 8.5l2 2"/></svg></button>
+  <button class="tb-ico" onclick="forgetDevice()" title="خروج از این دستگاه"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></button>
+</header>
+
+<!-- ══ TAB: GENERAL ══ -->
+<div class="page active" id="tab-general">
+
+  <div class="info-box">
+    <strong>📌 راهنمای استفاده</strong>
+    ۱. تغییرات را در هر تب وارد کنید &nbsp;·&nbsp;
+    ۲. دکمه آبی «🚀 انتشار برای کاربران» را بزنید &nbsp;·&nbsp;
+    ۳. حدود ۱ دقیقه بعد کاربران تغییرات را می‌بینند
+  </div>
+
+  <div class="grp-bar" role="tablist" aria-label="دسته‌های تب عمومی">
+    <button data-g="news" onclick="showGrp('news')">📢 اطلاع‌رسانی<small>اطلاعیه‌ها · نرخ دینار · هشدار پرواز</small></button>
+    <button data-g="home" onclick="showGrp('home')">🧩 صفحه اول<small>آیکون‌ها · نوار پایین · اسلایدر</small></button>
+    <button data-g="look" onclick="showGrp('look')">🎨 نام و ظاهر<small>عنوان · آیکون برنامه · بنر · درباره</small></button>
+    <button data-g="contacts" onclick="showGrp('contacts')">📞 شماره‌های عمومی<small>بیمه معلم · ناظر نقل</small></button>
+  </div>
+
+  <!-- APP TEXTS -->
+  <div class="sec-card open" data-perm="title" data-grp="look">
+    <div class="sec-card-head no-toggle">
+      <div class="sec-head-icon ico-gen">🏷️</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">عنوان برنامه</div>
+        <div class="sec-head-sub">نوشته بالای صفحه برنامه</div>
+      </div>
+    </div>
+    <div class="sec-body" style="display:block" id="site-title-fields"></div>
+  </div>
+
+  <!-- NOTICES -->
+  <div class="sec-card open" data-perm="notices" data-grp="news">
+    <div class="sec-card-head no-toggle">
+      <div class="sec-head-icon ico-gen">📢</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">اطلاعیه‌های عمومی</div>
+        <div class="sec-head-sub">پیام عمومی برای همه زائران — مثلاً بسته بودن یک ورودی حرم، هشدار گرما، تغییر ساعت درمانگاه</div>
+      </div>
+    </div>
+    <div class="sec-body" style="display:block" id="notice-editor"></div>
+  </div>
+
+  <!-- RATE -->
+  <div class="sec-card open" data-perm="rate" data-grp="news">
+    <div class="sec-card-head no-toggle">
+      <div class="sec-head-icon ico-gen">💱</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">نرخ دینار (مبدل ارز)</div>
+        <div class="sec-head-sub">نرخ بازار عراق از ثبت‌کننده، وگرنه خودکار از tgju؛ نرخ دستی اختیاری</div>
+      </div>
+    </div>
+    <div class="sec-body" style="display:block" id="rate-editor"></div>
+    <div class="sec-body" style="display:block;border-top:1px dashed var(--border-s)" id="rate-reporter" data-perm="owner"></div>
+  </div>
+
+  <!-- BALE -->
+  <div class="sec-card open" data-grp="news" data-perm="bale">
+    <div class="sec-card-head no-toggle">
+      <div class="sec-head-icon ico-gen">📩</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">اطلاعیه در بله (@HamyarKaravan_Bot)</div>
+        <div class="sec-head-sub">زائرانی که با رضایت خودشان شماره‌شان را در بله فرستاده‌اند — ارسال پیام به همه یا زائران یک شهر</div>
+      </div>
+    </div>
+    <div class="sec-body" style="display:block" id="bale-admin"></div>
+  </div>
+  <div class="sec-card open" data-grp="news" data-perm="flight">
+    <div class="sec-card-head no-toggle">
+      <div class="sec-head-icon ico-gen">✈️</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">ابزار «ساعت حرکت به فرودگاه»</div>
+        <div class="sec-head-sub">چند ساعت قبل از پرواز از هتل خارج شوند، و زمان و متن هشدارهای روز بازگشت</div>
+      </div>
+    </div>
+    <div class="sec-body" style="display:block" id="flight-admin"></div>
+  </div>
+  <!-- HOME LAYOUT -->
+  <div class="sec-card open" data-perm="layout" data-grp="home">
+    <div class="sec-card-head no-toggle">
+      <div class="sec-head-icon ico-gen">🧩</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">چیدمان صفحه اول</div>
+        <div class="sec-head-sub">ترتیب آیکون‌ها، دکمه‌های نوار پایین و اسلایدر اطلاعیه‌ها</div>
+      </div>
+    </div>
+    <div class="sec-body" style="display:block" id="layout-editor"></div>
+  </div>
+
+  <!-- APP ICON -->
+  <div class="sec-card open" data-perm="icon" data-grp="look">
+    <div class="sec-card-head no-toggle">
+      <div class="sec-head-icon ico-gen">📱</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">آیکون برنامه</div>
+        <div class="sec-head-sub">تصویری که روی صفحه گوشی کاربران دیده می‌شود</div>
+      </div>
+    </div>
+    <div class="sec-body" style="display:block" id="app-icon-editor"></div>
+  </div>
+
+  <!-- BANNER -->
+  <div class="sec-card open" data-perm="banner" data-grp="look">
+    <div class="sec-card-head no-toggle">
+      <div class="sec-head-icon ico-gen">🖼️</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">بنر اصلی برنامه</div>
+        <div class="sec-head-sub">مثلاً بنر «دفتر نمایندگی حج و زیارت در عراق» — صفحه خوش‌آمد و بالای صفحه</div>
+      </div>
+    </div>
+    <div class="sec-body" style="display:block" id="site-banner-editor"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="sec-card open" data-perm="footer" data-grp="look">
+    <div class="sec-card-head no-toggle">
+      <div class="sec-head-icon ico-gen">📝</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">متن صفحه «درباره برنامه»</div>
+        <div class="sec-head-sub">معرفی برنامه‌نویس، دعا و ... — در برنامه با دکمه «درباره برنامه» باز می‌شود</div>
+      </div>
+    </div>
+    <div class="sec-body" style="display:block">
+      <div id="footer-editor"></div>
+      <div style="display:flex;gap:8px;padding:0 16px 12px;flex-wrap:wrap">
+        <button class="add-row-btn" style="margin:10px 0 0;width:auto;flex:1" onclick="addFooter('text')">+ افزودن متن</button>
+        <button class="add-row-btn" style="margin:10px 0 0;width:auto;flex:1" onclick="addFooter('divider')">+ خط جداکننده</button>
+      </div>
+      <div class="empty-msg">برای پررنگ کردن بخشی از متن، آن را بین ** ** بنویسید. مثال: طراحی: **نام شما**</div>
+    </div>
+  </div>
+
+  <!-- INSURANCE -->
+  <div class="sec-card open" data-perm="insurance" data-grp="contacts" id="card-insurance">
+    <div class="sec-card-head" onclick="toggleCard('insurance')">
+      <div class="sec-head-icon ico-ins">📋</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">بیمه معلم</div>
+        <div class="sec-head-sub">مشترک همه شهرها</div>
+      </div>
+      <span class="sec-chevron">▼</span>
+    </div>
+    <div class="sec-body">
+      <div id="meta-insurance"></div>
+      <div id="contacts-insurance"></div>
+      <button class="add-row-btn" onclick="addContact('insurance')">+ افزودن شماره جدید</button>
+    </div>
+  </div>
+
+  <!-- TRANSPORT -->
+  <div class="sec-card open" data-perm="transport" data-grp="contacts" id="card-transport">
+    <div class="sec-card-head" onclick="toggleCard('transport')">
+      <div class="sec-head-icon ico-ins">🚌</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">ناظر نقل شرکت‌های عراقی</div>
+        <div class="sec-head-sub">مشترک همه شهرها</div>
+      </div>
+      <span class="sec-chevron">▼</span>
+    </div>
+    <div class="sec-body">
+      <div id="meta-transport"></div>
+      <div id="contacts-transport"></div>
+      <button class="add-row-btn" onclick="addContact('transport')">+ افزودن شماره جدید</button>
+    </div>
+  </div>
+
+  <!-- EMERGENCY -->
+  <div class="sec-card open" data-perm="emergency" data-grp="contacts" id="card-emergency">
+    <div class="sec-card-head" onclick="toggleCard('emergency')">
+      <div class="sec-head-icon ico-ins">🚨</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">شماره‌های اضطراری عراق</div>
+        <div class="sec-head-sub">پلیس، اورژانس، هلال احمر، آتش‌نشانی — مشترک همه شهرها</div>
+      </div>
+      <span class="sec-chevron">▼</span>
+    </div>
+    <div class="sec-body">
+      <div class="empty-msg" style="padding:0 0 6px">این شماره‌ها بالای صفحه «شماره‌های ضروری» (دکمه قرمز پایین برنامه)، در صفحه «گم شده‌ام» و در جستجو نمایش داده می‌شوند. با لمس هر کدام، صفحه شماره‌گیر گوشی باز می‌شود.</div>
+      <div id="emerg-editor"></div>
+      <button class="add-row-btn" onclick="emergAdd()">+ افزودن شماره جدید</button>
+      <button class="lock-link" onclick="emergReset()">بازگرداندن به شماره‌های پیش‌فرض</button>
+    </div>
+  </div>
+
+
+</div><!-- /tab-general -->
+
+<!-- ══ TAB: NAJAF ══ -->
+<div class="page" id="tab-najaf">
+  <div id="citymeta-najaf"></div>
+  <!-- HQ -->
+  <div class="sec-card open" id="card-najaf-hq" data-perm="city.najaf.hq">
+    <div class="sec-card-head" onclick="toggleCard('najaf-hq')">
+      <div class="sec-head-icon ico-hq">🏢</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">ستاد نجف اشرف</div>
+        <div class="sec-head-sub">شارع امام صادق (ع)</div>
+      </div>
+      <span class="sec-chevron">▼</span>
+    </div>
+    <div class="sec-body">
+      <div id="map-urls-najaf-hq"></div>
+      <div id="contacts-najaf-hq"></div>
+      <button class="add-row-btn" onclick="addContact('najaf-hq')">+ افزودن شماره جدید</button>
+    </div>
+  </div>
+  <!-- CLINIC -->
+  <div class="sec-card" id="card-najaf-clinic" data-perm="city.najaf.clinic">
+    <div class="sec-card-head" onclick="toggleCard('najaf-clinic')">
+      <div class="sec-head-icon ico-clinic">🏥</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">درمانگاه نجف</div>
+        <div class="sec-head-sub">شارع السور – هتل نباء</div>
+      </div>
+      <span class="sec-chevron">▼</span>
+    </div>
+    <div class="sec-body">
+      <div id="map-urls-najaf-clinic"></div>
+      <div id="contacts-najaf-clinic"></div>
+      <button class="add-row-btn" onclick="addContact('najaf-clinic')">+ افزودن شماره جدید</button>
+    </div>
+  </div>
+  <!-- CONSULATE -->
+  <div class="sec-card" id="card-najaf-consulate" data-perm="city.najaf.consulate">
+    <div class="sec-card-head" onclick="toggleCard('najaf-consulate')">
+      <div class="sec-head-icon ico-consulate">🏛️</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">کنسولگری ایران – نجف</div>
+        <div class="sec-head-sub">لینک نقشه</div>
+      </div>
+      <span class="sec-chevron">▼</span>
+    </div>
+    <div class="sec-body">
+      <div id="map-urls-najaf-consulate"></div>
+      <div id="contacts-najaf-consulate"></div>
+      <button class="add-row-btn" onclick="addContact('najaf-consulate')">+ افزودن شماره جدید</button>
+    </div>
+  </div>
+  <!-- PLACES -->
+  <div class="sec-card" id="card-places-najaf" data-perm="city.najaf.places">
+    <div class="sec-card-head" onclick="toggleCard('places-najaf')">
+      <div class="sec-head-icon ico-gen">📍</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">مکان‌ها: رستوران، پارکینگ، درمانگاه و ...</div>
+        <div class="sec-head-sub" id="place-count-najaf">هنوز مکانی ثبت نشده</div>
+      </div>
+      <span class="sec-chevron">▼</span>
+    </div>
+    <div class="sec-body"><div id="places-najaf"></div></div>
+  </div>
+  <!-- HOTELS -->
+  <div class="sec-card" id="card-hotel-najaf" data-perm="city.najaf.hotels">
+    <div class="sec-card-head" onclick="toggleCard('hotel-najaf')">
+      <div class="sec-head-icon ico-hotel">🏨</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">هتل‌های نجف</div>
+        <div class="sec-head-sub" id="hotel-count-najaf">۰ هتل</div>
+      </div>
+      <span class="sec-chevron">▼</span>
+    </div>
+    <div class="sec-body">
+      <div id="hotels-najaf"></div>
+    </div>
+  </div>
+</div><!-- /tab-najaf -->
+
+<!-- ══ TAB: KARBALA ══ -->
+<div class="page" id="tab-karbala">
+  <div id="citymeta-karbala"></div>
+  <!-- HQ -->
+  <div class="sec-card open" id="card-karbala-hq" data-perm="city.karbala.hq">
+    <div class="sec-card-head" onclick="toggleCard('karbala-hq')">
+      <div class="sec-head-icon ico-hq">🏢</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">ستاد کربلا</div>
+        <div class="sec-head-sub">شارع میثم تمار – هتل کربلاالدولی</div>
+      </div>
+      <span class="sec-chevron">▼</span>
+    </div>
+    <div class="sec-body">
+      <div id="map-urls-karbala-hq"></div>
+      <div id="contacts-karbala-hq"></div>
+      <button class="add-row-btn" onclick="addContact('karbala-hq')">+ افزودن شماره جدید</button>
+    </div>
+  </div>
+  <!-- CLINIC -->
+  <div class="sec-card" id="card-karbala-clinic" data-perm="city.karbala.clinic">
+    <div class="sec-card-head" onclick="toggleCard('karbala-clinic')">
+      <div class="sec-head-icon ico-clinic">🏥</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">درمانگاه کربلا</div>
+        <div class="sec-head-sub">شارع العباس – جنب هتل برج الکرمل</div>
+      </div>
+      <span class="sec-chevron">▼</span>
+    </div>
+    <div class="sec-body">
+      <div id="map-urls-karbala-clinic"></div>
+      <div id="contacts-karbala-clinic"></div>
+      <button class="add-row-btn" onclick="addContact('karbala-clinic')">+ افزودن شماره جدید</button>
+    </div>
+  </div>
+  <!-- CONSULATE -->
+  <div class="sec-card" id="card-karbala-consulate" data-perm="city.karbala.consulate">
+    <div class="sec-card-head" onclick="toggleCard('karbala-consulate')">
+      <div class="sec-head-icon ico-consulate">🏛️</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">کنسولگری ایران – کربلا</div>
+        <div class="sec-head-sub">لینک نقشه</div>
+      </div>
+      <span class="sec-chevron">▼</span>
+    </div>
+    <div class="sec-body">
+      <div id="map-urls-karbala-consulate"></div>
+      <div id="contacts-karbala-consulate"></div>
+      <button class="add-row-btn" onclick="addContact('karbala-consulate')">+ افزودن شماره جدید</button>
+    </div>
+  </div>
+  <!-- PLACES -->
+  <div class="sec-card" id="card-places-karbala" data-perm="city.karbala.places">
+    <div class="sec-card-head" onclick="toggleCard('places-karbala')">
+      <div class="sec-head-icon ico-gen">📍</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">مکان‌ها: رستوران، پارکینگ، درمانگاه و ...</div>
+        <div class="sec-head-sub" id="place-count-karbala">هنوز مکانی ثبت نشده</div>
+      </div>
+      <span class="sec-chevron">▼</span>
+    </div>
+    <div class="sec-body"><div id="places-karbala"></div></div>
+  </div>
+  <!-- HOTELS -->
+  <div class="sec-card open" id="card-hotel-karbala" data-perm="city.karbala.hotels">
+    <div class="sec-card-head" onclick="toggleCard('hotel-karbala')">
+      <div class="sec-head-icon ico-hotel">🏨</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">هتل‌های کربلا</div>
+        <div class="sec-head-sub" id="hotel-count-karbala">۰ هتل</div>
+      </div>
+      <span class="sec-chevron">▼</span>
+    </div>
+    <div class="sec-body">
+      <div id="hotels-karbala"></div>
+    </div>
+  </div>
+</div><!-- /tab-karbala -->
+
+<!-- ══ TAB: KADHIMIYA ══ -->
+<div class="page" id="tab-kadhimiya">
+  <div id="citymeta-kadhimiya"></div>
+  <!-- HQ -->
+  <div class="sec-card open" id="card-kadhimiya-hq" data-perm="city.kadhimiya.hq">
+    <div class="sec-card-head" onclick="toggleCard('kadhimiya-hq')">
+      <div class="sec-head-icon ico-hq">🏢</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">ستاد کاظمین</div>
+        <div class="sec-head-sub">شارع باب المراد – هتل جمیره</div>
+      </div>
+      <span class="sec-chevron">▼</span>
+    </div>
+    <div class="sec-body">
+      <div id="map-urls-kadhimiya-hq"></div>
+      <div id="contacts-kadhimiya-hq"></div>
+      <button class="add-row-btn" onclick="addContact('kadhimiya-hq')">+ افزودن شماره جدید</button>
+    </div>
+  </div>
+  <!-- CLINIC -->
+  <div class="sec-card" id="card-kadhimiya-clinic" data-perm="city.kadhimiya.clinic">
+    <div class="sec-card-head" onclick="toggleCard('kadhimiya-clinic')">
+      <div class="sec-head-icon ico-clinic">🏥</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">درمانگاه کاظمین</div>
+        <div class="sec-head-sub">آدرس و لینک نقشه</div>
+      </div>
+      <span class="sec-chevron">▼</span>
+    </div>
+    <div class="sec-body">
+      <div id="map-urls-kadhimiya-clinic"></div>
+      <div id="contacts-kadhimiya-clinic"></div>
+      <button class="add-row-btn" onclick="addContact('kadhimiya-clinic')">+ افزودن شماره جدید</button>
+    </div>
+  </div>
+  <!-- CONSULATE -->
+  <div class="sec-card" id="card-kadhimiya-consulate" data-perm="city.kadhimiya.consulate">
+    <div class="sec-card-head" onclick="toggleCard('kadhimiya-consulate')">
+      <div class="sec-head-icon ico-consulate">🏛️</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">کنسولگری ایران – کاظمین</div>
+        <div class="sec-head-sub">در صورت نیاز پر کنید</div>
+      </div>
+      <span class="sec-chevron">▼</span>
+    </div>
+    <div class="sec-body">
+      <div id="map-urls-kadhimiya-consulate"></div>
+      <div id="contacts-kadhimiya-consulate"></div>
+      <button class="add-row-btn" onclick="addContact('kadhimiya-consulate')">+ افزودن شماره جدید</button>
+    </div>
+  </div>
+  <!-- PLACES -->
+  <div class="sec-card" id="card-places-kadhimiya" data-perm="city.kadhimiya.places">
+    <div class="sec-card-head" onclick="toggleCard('places-kadhimiya')">
+      <div class="sec-head-icon ico-gen">📍</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">مکان‌ها: رستوران، پارکینگ، درمانگاه و ...</div>
+        <div class="sec-head-sub" id="place-count-kadhimiya">هنوز مکانی ثبت نشده</div>
+      </div>
+      <span class="sec-chevron">▼</span>
+    </div>
+    <div class="sec-body"><div id="places-kadhimiya"></div></div>
+  </div>
+  <!-- HOTELS -->
+  <div class="sec-card" id="card-hotel-kadhimiya" data-perm="city.kadhimiya.hotels">
+    <div class="sec-card-head" onclick="toggleCard('hotel-kadhimiya')">
+      <div class="sec-head-icon ico-hotel">🏨</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">هتل‌های کاظمین</div>
+        <div class="sec-head-sub" id="hotel-count-kadhimiya">۰ هتل</div>
+      </div>
+      <span class="sec-chevron">▼</span>
+    </div>
+    <div class="sec-body">
+      <div id="hotels-kadhimiya"></div>
+    </div>
+  </div>
+</div><!-- /tab-kadhimiya -->
+
+<!-- ══ TAB: SAMARRA ══ -->
+<div class="page" id="tab-samarra">
+  <div id="citymeta-samarra"></div>
+  <!-- PLACES -->
+  <div class="sec-card open" id="card-places-samarra" data-perm="city.samarra.places">
+    <div class="sec-card-head" onclick="toggleCard('places-samarra')">
+      <div class="sec-head-icon ico-gen">📍</div>
+      <div class="sec-head-info">
+        <div class="sec-head-title">مکان‌ها: رستوران، پارکینگ، درمانگاه و ...</div>
+        <div class="sec-head-sub" id="place-count-samarra">هنوز مکانی ثبت نشده</div>
+      </div>
+      <span class="sec-chevron">▼</span>
+    </div>
+    <div class="sec-body"><div id="places-samarra"></div></div>
+  </div>
+</div><!-- /tab-samarra -->
+
+<!-- ══ TAB: FOOD ══ -->
+<div class="page" id="tab-food" style="max-width:1100px">
+  <div id="food-admin"></div>
+  <div id="foodvote-admin" data-perm="food"></div>
+</div><!-- /tab-food -->
+
+<div class="page" id="tab-besat" style="max-width:900px">
+  <div id="besat-admin"></div>
+</div><!-- /tab-besat -->
+
+<div class="page" id="tab-guide" style="max-width:900px">
+  <div id="guide-admin"></div>
+</div><!-- /tab-guide -->
+
+<div class="page" id="tab-zyarat" style="max-width:900px">
+  <div id="zyarat-admin"></div>
+</div><!-- /tab-zyarat -->
+
+<div class="page" id="tab-reviews" style="max-width:900px">
+  <div id="reviews-admin"></div>
+</div><!-- /tab-reviews -->
+
+<div class="page" id="tab-mgr" style="max-width:900px">
+  <div id="mgGuide" data-perm="trips"></div>
+  <div class="sec-card open" data-perm="mgr" id="card-mgr">
+    <div class="sec-card-head no-toggle"><div class="sec-head-icon ico-gen">🧳</div>
+      <div class="sec-head-info"><div class="sec-head-title">مدیران کاروان — ورود به بخش ویژه‌ی برنامه</div><div class="sec-head-sub">فقط شماره‌هایی که این‌جا ثبت شوند، با تأیید بازوی بله وارد بخش ویژه می‌شوند. شماره‌ها فقط روی سرور است، نه در فایل عمومی برنامه.</div></div></div>
+    <div class="sec-body" style="display:block" id="mgr-admin"></div>
+  </div>
+</div><!-- /tab-mgr -->
+
+<div class="page" id="tab-mgrco" style="max-width:900px">
+  <div class="sec-card open" data-perm="mgrco">
+    <div class="sec-card-head no-toggle"><div class="sec-head-icon ico-gen">🏢</div>
+      <div class="sec-head-info"><div class="sec-head-title">شرکت‌های مجری و نمایندگانشان در عراق</div><div class="sec-head-sub">نام شرکت، مدیرعامل، آدرس، تلفن، و نماینده یا نمایندگان در عراق با موبایل ایران و عراق — فقط مدیران کاروانِ واردشده در اپلیکیشن می‌بینند (زائران نه)</div></div></div>
+    <div class="sec-body" style="display:block" id="mgrco-admin"></div>
+  </div>
+  <div class="sec-card open" data-perm="mgrco">
+    <div class="sec-card-head no-toggle"><div class="sec-head-icon ico-gen">🤝</div>
+      <div class="sec-head-info"><div class="sec-head-title">شرکت‌های سیاحه</div><div class="sec-head-sub">شرکت‌های عراقیِ طرف قرارداد: نام، شهرها، مدیر، تلفن و نمایندگان — فقط سرپرست مناطق در «سامانه پایش خدمات» می‌بیند (در اپلیکیشن نیست)</div></div></div>
+    <div class="sec-body" style="display:block" id="siyahe-admin"></div>
+  </div>
+</div><!-- /tab-mgrco -->
+
+
+<div class="page" id="tab-lost" style="max-width:900px">
+  <div class="sec-card open" data-perm="lost">
+    <div class="sec-card-head no-toggle"><div class="sec-head-icon ico-gen">🧒</div>
+      <div class="sec-head-info"><div class="sec-head-title">گمشده‌ها — تطبیق چهره</div><div class="sec-head-sub">ستاد پرونده ثبت می‌کند، مدیران کاروان در اپ با عکس جستجو می‌کنند؛ پاک شدن خودکار بعد از ۱۵ روز</div></div></div>
+    <div class="sec-body" style="display:block" id="lost-admin"></div>
+  </div>
+</div><!-- /tab-lost -->
+
+<div class="page" id="tab-stats" style="max-width:900px">
+  <div class="sec-card open" data-perm="stats" style="margin-bottom:14px">
+    <div class="sec-card-head no-toggle"><div class="sec-head-icon ico-gen">📊</div>
+      <div class="sec-head-info"><div class="sec-head-title">آمار کاربران</div><div class="sec-head-sub">چند نفر برنامه را باز کرده‌اند، نصب‌ها، شهر و نوع گوشی؛ هر ۳۰ ثانیه خودکار به‌روز می‌شود</div></div></div>
+    <div class="sec-body" style="display:block" id="stats-admin"></div>
+  </div>
+  <div class="sec-card open" data-perm="owner" style="margin-bottom:14px">
+    <div class="sec-card-head no-toggle"><div class="sec-head-icon ico-gen">🛡️</div>
+      <div class="sec-head-info"><div class="sec-head-title">سلامت سرور و پشتیبان‌ها</div><div class="sec-head-sub">سامانه‌های سرور ۱۸۸ (نواقص هتل‌ها، چاپ و بسته‌بندی، بیمه) — فقط برای مدیر اصلی</div></div></div>
+    <div class="sec-body" style="display:block" id="guard-admin"></div>
+  </div>
+  <div class="sec-card open" data-perm="owner" style="margin-bottom:14px">
+    <div class="sec-card-head no-toggle"><div class="sec-head-icon ico-gen">📦</div>
+      <div class="sec-head-info"><div class="sec-head-title">بکاپ کامل نزد خودتان</div><div class="sec-head-sub">کد برنامه و همه‌ی دیتابیس‌ها در یک فایل رمزدار — هفته‌ای یک بار</div></div></div>
+    <div class="sec-body" style="display:block" id="backup-admin"></div>
+  </div>
+  <div class="sec-card open" data-perm="owner" style="margin-bottom:14px">
+    <div class="sec-card-head no-toggle"><div class="sec-head-icon ico-gen">☁️</div>
+      <div class="sec-head-info"><div class="sec-head-title">Cloudflare — فضای داده و راهنما</div><div class="sec-head-sub">داده‌ها کجا هستند، چقدر جا مانده و چطور خودتان آن‌ها را ببینید</div></div></div>
+    <div class="sec-body" style="display:block" id="cf-admin"></div>
+  </div>
+  <div class="sec-card open" data-perm="owner" style="margin-bottom:14px">
+    <div class="sec-card-head no-toggle"><div class="sec-head-icon ico-gen">🆘</div>
+      <div class="sec-head-info"><div class="sec-head-title">بسته نجات — اگر Claude در دسترس نبود</div><div class="sec-head-sub">گزارش آماده برای برنامه‌نویس یا هوش مصنوعی دیگر، و پرونده فنی کامل سامانه‌ها</div></div></div>
+    <div class="sec-body" style="display:block" id="rescue-admin"></div>
+  </div>
+</div><!-- /tab-stats -->
+
+<div class="page" id="tab-help" style="max-width:900px">
+  <div id="help-admin"></div>
+</div><!-- /tab-help -->
+
+<div class="page" id="tab-users" style="max-width:1000px">
+  <div id="users-admin"></div>
+</div><!-- /tab-users -->
+
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+/* نسخه سایت ممکن است تا چند دقیقه بعد از انتشار قدیمی بماند؛ اگر آخرین نسخه از گیتهاب گرفته شده، همان را بارگذاری کن */
+try{
+  const f=sessionStorage.getItem('admin-fresh-data');
+  if(f){sessionStorage.removeItem('admin-fresh-data');Object.keys(CARAVAN_DATA).forEach(k=>delete CARAVAN_DATA[k]);Object.assign(CARAVAN_DATA,JSON.parse(f));}
+}catch(e){}
+const LOADED_DATA_JSON=JSON.stringify(CARAVAN_DATA);
+</script>
+<script src="admin-food.js"></script>
+<script src="admin-places.js"></script>
+<script src="admin-maps.js"></script>
+<script src="admin-banners.js"></script>
+<script src="admin-icon.js"></script>
+<script src="prayer.js"></script>
+<script src="admin-besat.js"></script>
+<script src="icons.js"></script>
+<script src="admin-layout.js"></script>
+<script src="admin-emergency.js"></script>
+<script src="flight-def.js"></script>
+<script src="admin-flight.js"></script>
+<script src="admin-mgr.js"></script>
+<script src="admin-siyahe.js"></script>
+<script src="admin-trips.js"></script>
+<script src="jdp.js"></script>
+<script src="pw-eye.js"></script>
+<script src="admin-foodvote.js"></script>
+<script src="admin-hotelsug.js"></script>
+<script src="admin-collapse.js"></script>
+<script src="face.js"></script>
+<script src="admin-lost.js"></script>
+<script src="admin-search.js"></script>
+<script src="admin-help.js"></script>
+<script src="admin-zyarat.js"></script>
+<script src="admin-guard.js"></script>
+<script src="admin-backup.js"></script>
+<script src="admin-notice.js"></script>
+<script src="admin-rate.js"></script>
+<script src="admin-guide.js"></script>
+<script src="admin-reviews.js"></script>
+<script src="admin-stats.js"></script>
+<script src="admin-users.js"></script>
+<script src="admin-bale.js"></script>
+<script>
+/* ══════════════════════════════════════════
+   TABS
+══════════════════════════════════════════ */
+function switchTab(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+  sideTitle(btn); sideOpen(false);
+  if (id === 'reviews') rvaLoad();
+  if (id === 'stats') { statsLoad(); if (typeof guardLoad === 'function') guardLoad(); if (typeof bkInfo === 'function') { bkRender(); bkInfo(); } }
+  if (id === 'users') usersLoad();
+  if (id === 'mgr' && typeof mgSubOpen === 'function') { mgSubOpen(); if (typeof mgGuideLoad === 'function') mgGuideLoad(); }
+  if (id === 'mgrco' && typeof mcoLoad === 'function') mcoLoad();
+  if (id === 'mgrco' && typeof sycLoad === 'function') sycLoad();
+  if (id === 'lost' && typeof lostLoad === 'function') lostLoad();
+  if (id === 'food' && typeof fvLoad === 'function') fvLoad();
+}
+
+function toggleCard(key) {
+  const card = document.getElementById('card-' + key);
+  if (card) card.classList.toggle('open');
+}
+
+/* ══════════════════════════════════════════
+   PHOTOS
+══════════════════════════════════════════ */
+function photoCell(ref,c){
+  const src=c.photoData||c.photoPreview||c.photo||'';
+  return`<div class="photo-cell">
+    <label class="photo-btn" title="انتخاب تصویر">${src?`<img src="${escH(src)}" alt="">`:'📷'}
+      <input type="file" accept="image/*" hidden onchange="pickPhoto('${ref}',this)"></label>
+    ${src?`<button class="photo-x" title="حذف تصویر" onclick="clearPhoto('${ref}')">✕</button>`:''}
+  </div>`;
+}
+function contactByRef(ref){
+  const p=ref.split(':');
+  if(p[0]==='s') return state[p[1]][+p[2]];
+  return hotelState[p[1]][+p[2]].contacts[+p[3]];
+}
+function rerenderRef(ref){
+  const p=ref.split(':');
+  if(p[0]==='s') renderSection(p[1]); else renderHotelPhones(p[1],+p[2]);
+}
+function resizeToSquare(file,size=400){
+  return new Promise((resolve,reject)=>{
+    const img=new Image();
+    const url=URL.createObjectURL(file);
+    img.onload=()=>{
+      const m=Math.min(img.width,img.height);
+      const cv=document.createElement('canvas');cv.width=cv.height=size;
+      cv.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,size,size);
+      URL.revokeObjectURL(url);
+      resolve(cv.toDataURL('image/jpeg',0.85));
+    };
+    img.onerror=()=>reject(new Error('تصویر خوانده نشد'));
+    img.src=url;
+  });
+}
+async function pickPhoto(ref,input){
+  const f=input.files&&input.files[0];
+  if(!f) return;
+  try{
+    contactByRef(ref).photoData=await resizeToSquare(f);
+    rerenderRef(ref);
+    showToast('تصویر انتخاب شد — برای ثبت، «انتشار» را بزنید');
+  }catch(e){showToast('❌ '+e.message);}
+}
+function clearPhoto(ref){
+  const c=contactByRef(ref);
+  delete c.photoData; delete c.photoPreview; c.photo='';
+  rerenderRef(ref);
+}
+function resizeMax(file,maxW=1200){
+  return new Promise((resolve,reject)=>{
+    const img=new Image();
+    const url=URL.createObjectURL(file);
+    img.onload=()=>{
+      const k=Math.min(1,maxW/Math.max(img.width,img.height));
+      const cv=document.createElement('canvas');
+      cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);
+      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+      URL.revokeObjectURL(url);
+      resolve(cv.toDataURL('image/jpeg',0.85));
+    };
+    img.onerror=()=>reject(new Error('تصویر خوانده نشد'));
+    img.src=url;
+  });
+}
+async function addHotelImages(cityId,idx,input){
+  const files=[...(input.files||[])];
+  if(!files.length) return;
+  try{
+    for(const f of files){
+      hotelState[cityId][idx].imgs.push({path:'',data:await resizeMax(f)});
+    }
+    renderHotels(cityId);
+    showToast(files.length+' تصویر اضافه شد — برای ثبت، «انتشار» را بزنید');
+  }catch(e){showToast('❌ '+e.message);}
+}
+function delHotelImage(cityId,idx,k){
+  hotelState[cityId][idx].imgs.splice(k,1);
+  renderHotels(cityId);
+}
+function moveHotelImage(cityId,idx,k,d){
+  const a=hotelState[cityId][idx].imgs,j=k+d;
+  if(j<0||j>=a.length) return;
+  [a[k],a[j]]=[a[j],a[k]];
+  renderHotels(cityId);
+}
+function allContactObjects(){
+  const list=[];
+  Object.keys(state).forEach(k=>state[k].forEach(c=>list.push(c)));
+  Object.keys(hotelState).forEach(id=>hotelState[id].forEach(h=>h.contacts.forEach(c=>list.push(c))));
+  return list;
+}
+async function uploadPendingHeroes(token){
+  for(const id of Object.keys(cityMeta)){
+    const m=cityMeta[id];
+    if(!m.heroData) continue;
+    const path='cities/'+id+'-'+Date.now()+'.jpg';
+    await putFile(path,'','Add city image',token,m.heroData.split(',')[1]);
+    m.heroImage=path; m.heroPreview=m.heroData; delete m.heroData;
+    renderCityMeta(id);
+  }
+}
+async function uploadPendingHotelCards(token){
+  await uploadPendingHeroes(token);
+  await uploadPendingBanners(token);
+  await uploadPendingIcon(token);
+  await uploadPendingBesat(token);
+  await uploadPendingSlides(token);
+  await uploadPendingMaps(token);
+  for(const id of Object.keys(hotelState)){
+    let any=false;
+    for(const h of hotelState[id]){
+      for(const im of h.imgs){
+        if(!im.data) continue;
+        const path='hotels/h-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)+'.jpg';
+        await putFile(path,'','Add hotel image',token,im.data.split(',')[1]);
+        im.path=path; im.preview=im.data; delete im.data; any=true;
+      }
+    }
+    if(any) renderHotels(id);
+  }
+}
+async function uploadPendingPhotos(token){
+  await uploadPendingHotelCards(token);
+  if(typeof uploadPendingFoodPhotos==='function') await uploadPendingFoodPhotos(token);
+  const pending=allContactObjects().filter(c=>c.photoData);
+  for(const c of pending){
+    const path='people/p-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)+'.jpg';
+    await putFile(path,'','Add photo',token,c.photoData.split(',')[1]);
+    c.photo=path; c.photoPreview=c.photoData; delete c.photoData;
+  }
+  if(pending.length){
+    Object.keys(state).forEach(renderSection);
+    Object.keys(hotelState).forEach(id=>hotelState[id].forEach((_,i)=>renderHotelPhones(id,i)));
+  }
+}
+
+/* ══════════════════════════════════════════
+   STATE
+══════════════════════════════════════════ */
+const state = {};
+const mapState = {};
+const SECTIONS = ['insurance','transport','najaf-hq','karbala-hq','kadhimiya-hq','najaf-clinic','karbala-clinic','kadhimiya-clinic','najaf-consulate','karbala-consulate','kadhimiya-consulate'];
+const MAP_SECTIONS = ['najaf-hq','karbala-hq','kadhimiya-hq','najaf-clinic','karbala-clinic','kadhimiya-clinic','najaf-consulate','karbala-consulate','kadhimiya-consulate'];
+
+function getInitialContacts(key) {
+  if(key==='insurance') return CARAVAN_DATA.insurance?.contacts||[];
+  if(key==='transport') return CARAVAN_DATA.transport?.contacts||[];
+  const [city,sec]=key.split('-');
+  const c=CARAVAN_DATA.cities.find(c=>c.id===city);
+  if(!c) return [];
+  return({hq:c.hq,clinic:c.clinic,consulate:c.consulate})[sec]?.contacts||[];
+}
+function getInitialMapUrls(key) {
+  const [city,sec]=key.split('-');
+  const c=CARAVAN_DATA.cities.find(c=>c.id===city);
+  const s=({hq:c?.hq,clinic:c?.clinic,consulate:c?.consulate})[sec];
+  return{title:s?.title||'',neshanUrl:s?.mapNeshanUrl||'',googleUrl:s?.mapGoogleUrl||'',address:s?.address||''};
+}
+
+/* ══════════════════════════════════════════
+   RENDER MAP FIELDS
+══════════════════════════════════════════ */
+function renderMapFields(key) {
+  const el=document.getElementById('map-urls-'+key);
+  if(!el) return;
+  const m=mapState[key];
+  const addrField=`
+    <div class="field">
+      <div class="field-label">🏷️ عنوان</div>
+      <input type="text" class="input-full" placeholder="مثلاً: ستاد کاظمین" value="${escH(m.title)}"
+             oninput="mapState['${key}'].title=this.value">
+    </div>
+    <div class="field">
+      <div class="field-label">📍 آدرس</div>
+      <input type="text" class="input-full" placeholder="آدرس کامل" value="${escH(m.address)}"
+             oninput="mapState['${key}'].address=this.value">
+    </div>`;
+  el.innerHTML=addrField+`
+    <div class="field">
+      <div class="field-label">🗺️ لینک نقشه نشان</div>
+      <input type="text" class="input-full" placeholder="https://nshn.ir/..." value="${escH(m.neshanUrl)}"
+             oninput="mapState['${key}'].neshanUrl=this.value" dir="ltr">
+    </div>
+    <div class="field">
+      <div class="field-label">🌍 لینک گوگل مپ</div>
+      <input type="text" class="input-full" placeholder="https://maps.google.com/..." value="${escH(m.googleUrl)}"
+             oninput="mapState['${key}'].googleUrl=this.value" dir="ltr">
+    </div>`;
+}
+
+/* ══════════════════════════════════════════
+   RENDER CONTACTS
+══════════════════════════════════════════ */
+function renderSection(key) {
+  const el=document.getElementById('contacts-'+key);
+  if(!el) return;
+  const contacts=state[key];
+  if(!contacts.length){el.innerHTML=`<div class="empty-msg">شماره‌ای ثبت نشده</div>`;return;}
+  el.innerHTML=contacts.map((c,i)=>`
+    <div class="contact-row">
+      <div class="row-num">${i+1}</div>
+      ${photoCell('s:'+key+':'+i,c)}
+      <input type="text" class="input-role" value="${escH(c.role)}" placeholder="نقش"
+             oninput="updateField('${key}',${i},'role',this.value)">
+      <input type="tel" class="input-phone" value="${escH(c.phone)}" placeholder="07..."
+             dir="ltr" oninput="updateField('${key}',${i},'phone',this.value)">
+      <input type="text" class="input-name" value="${escH(c.name||'')}" placeholder="نام (اختیاری)"
+             oninput="updateField('${key}',${i},'name',this.value)">
+      <button class="del-btn" onclick="deleteContact('${key}',${i})">🗑</button>
+    </div>`).join('');
+}
+
+function updateField(key,idx,field,val){state[key][idx][field]=val;}
+function addContact(key){
+  state[key].push({role:'',name:'',phone:'',countryCode:'964'});
+  renderSection(key);
+  const rows=document.querySelectorAll(`#contacts-${key} .contact-row`);
+  if(rows.length) rows[rows.length-1].querySelector('input')?.focus();
+}
+function deleteContact(key,idx){
+  if(!confirm('این شماره حذف شود؟')) return;
+  state[key].splice(idx,1); renderSection(key);
+}
+
+/* ══════════════════════════════════════════
+   HOTELS
+══════════════════════════════════════════ */
+const hotelState={najaf:[],karbala:[],kadhimiya:[]};
+const hotelOpen={najaf:-1,karbala:-1,kadhimiya:-1};
+
+function getInitialHotels(cityId){
+  const city=CARAVAN_DATA.cities.find(c=>c.id===cityId);
+  return(city?.hotels||[]).map(h=>({
+    id:h.id,name:h.name||'',nameEn:h.nameEn||'',code:h.code?String(h.code):'',
+    address:h.address||'',addressAr:h.addressAr||'',
+    imgs:(h.images&&h.images.length?h.images:(h.cardImage?[h.cardImage]:[])).map(path=>({path})),
+    mapNeshanUrl:h.mapNeshanUrl||'',mapGoogleUrl:h.mapGoogleUrl||'',hidden:!!h.hidden,geoOk:!!h.geoOk,
+    contacts:(h.contacts||[]).map(c=>({...c}))
+  }));
+}
+
+function initHotels(){
+  ['najaf','karbala','kadhimiya'].forEach(id=>{
+    hotelState[id]=getInitialHotels(id);
+    renderHotels(id);
+  });
+}
+
+function showAllHotels(cityId){
+  const n=hotelState[cityId].filter(h=>h.hidden).length;
+  if(!confirm(n+' هتل پنهان این شهر برای کاربران نمایش داده شود؟\n(برای ثبت، بعد «انتشار» را بزنید)')) return;
+  hotelState[cityId].forEach(h=>{h.hidden=false;});
+  renderHotels(cityId);
+}
+function updateHotelCount(cityId){
+  const el=document.getElementById('hotel-count-'+cityId);
+  if(el){const n=hotelState[cityId].length,hd=hotelState[cityId].filter(h=>h.hidden).length;el.textContent=n+' هتل'+(hd?' · '+hd+' پنهان (منتظر تأیید)':'');}
+}
+
+function renderHotels(cityId){
+  const el=document.getElementById('hotels-'+cityId);
+  if(!el) return;
+  const hotels=hotelState[cityId];
+  updateHotelCount(cityId);
+  const open=hotelOpen[cityId];
+  const tools=`<div class="hotel-tools">
+      ${hotels.length>4?`<input type="text" placeholder="🔍 جستجوی هتل..." oninput="filterHotels('${cityId}',this.value)">`:''}
+      <button class="add-row-btn" onclick="addHotel('${cityId}')">+ هتل جدید</button>
+      <button class="add-row-btn" onclick="toggleHotelBulk('${cityId}')">📥 افزودن گروهی</button>
+      ${hotels.some(h=>h.hidden)?`<button class="add-row-btn" onclick="showAllHotels('${cityId}')">👁 نمایش همه پنهان‌ها</button>`:''}
+    </div>`+hotelBulkHTML(cityId);
+  if(!hotels.length){el.innerHTML=tools+`<div class="empty-msg">هتلی ثبت نشده</div>`;return;}
+  el.innerHTML=tools+hotels.map((h,i)=>`
+    <div class="hotel-entry ${open===i?'open':''}" id="hotel-entry-${cityId}-${i}" data-name="${escH(h.name)}">
+      <div class="hotel-entry-head" onclick="toggleHotel('${cityId}',${i})">
+        <div class="hotel-num">${i+1}</div>
+        ${(h.imgs[0]&&(h.imgs[0].data||h.imgs[0].preview||h.imgs[0].path))?`<img class="hotel-thumb-a" src="${escH(h.imgs[0].data||h.imgs[0].preview||h.imgs[0].path)}" alt="">`:'<div class="hotel-thumb-a">🏨</div>'}
+        <div style="flex:1;min-width:0">
+          <div class="hotel-entry-name" id="hn-${cityId}-${i}">${escH(h.name)||'هتل جدید'}</div>
+          <div class="hotel-meta">${h.hidden?'<b style="color:#c0392b">🙈 پنهان — منتظر تأیید</b> · ':''}${h.code?'کد '+escH(h.code)+' · ':''}${h.imgs.length} تصویر · ${h.contacts.length} شماره</div>
+        </div>
+        <div class="hotel-ctl" onclick="event.stopPropagation()">
+          <button title="بالاتر" onclick="moveHotel('${cityId}',${i},-1)">▲</button>
+          <button title="پایین‌تر" onclick="moveHotel('${cityId}',${i},1)">▼</button>
+          <button class="del-btn" title="حذف" onclick="deleteHotel('${cityId}',${i})">🗑</button>
+        </div>
+        <span class="hotel-chev">▼</span>
+      </div>
+      <div class="hotel-body">
+      <div style="display:flex;gap:6px;padding:10px 12px 0" role="radiogroup" aria-label="نمایش برای کاربران">
+        ${[[false,'👁 نمایش برای کاربران','#1f8a55'],[true,'🙈 پنهان از کاربران','#c0392b']].map(([v,l,c])=>`<button type="button" role="radio" aria-checked="${!!h.hidden===v}"
+          style="flex:1;min-height:40px;border-radius:10px;font-family:inherit;font-weight:800;cursor:pointer;${!!h.hidden===v?`background:${c};color:#fff;border:2px solid ${c}`:'background:#fff;color:#888;border:1px solid #cfd8d3'}"
+          onclick="hotelState['${cityId}'][${i}].hidden=${v};renderHotels('${cityId}')">${l}</button>`).join('')}
+      </div>
+      <div class="hotel-fields">
+        <div>
+          <div class="field-label">نام فارسی *</div>
+          <input type="text" class="input-full" placeholder="نام هتل" value="${escH(h.name)}"
+                 oninput="updateHotel('${cityId}',${i},'name',this.value)">
+        </div>
+        <div>
+          <div class="field-label">🔢 کد هتل روی نقشه رسمی شهر</div>
+          <input type="text" class="input-full" inputmode="numeric" placeholder="مثلاً ۱۱۸" value="${escH(h.code)}"
+                 oninput="updateHotel('${cityId}',${i},'code',this.value)" dir="ltr" style="max-width:160px">
+        </div>
+        <div>
+          <div class="field-label">نام انگلیسی</div>
+          <input type="text" class="input-full" placeholder="Hotel Name En" value="${escH(h.nameEn)}"
+                 oninput="updateHotel('${cityId}',${i},'nameEn',this.value)" dir="ltr">
+        </div>
+        <div>
+          <div class="field-label">📍 آدرس</div>
+          <input type="text" class="input-full" placeholder="آدرس کامل" value="${escH(h.address)}"
+                 oninput="updateHotel('${cityId}',${i},'address',this.value)">
+        </div>
+        <div>
+          <div class="field-label">🆘 آدرس به عربی (روی کارت «گم شده‌ام» به راننده یا پلیس نشان داده می‌شود)</div>
+          <input type="text" class="input-full" placeholder="مثلاً: الكاظمية، باب المراد، شارع التربية" value="${escH(h.addressAr)}"
+                 oninput="updateHotel('${cityId}',${i},'addressAr',this.value)">
+        </div>
+        <div>
+          <div class="field-label">🪪 تصاویر هتل (کارت ویزیت، لابی، اتاق و ...) — کاربر با ورق زدن همه را می‌بیند</div>
+          <div class="gal-grid">
+            ${h.imgs.map((im,k)=>`
+              <div class="gal-item">
+                <img src="${escH(im.data||im.preview||im.path)}" alt="">
+                <span class="gal-num">${k+1}</span>
+                <div class="gal-ctl">
+                  <button title="جلوتر" onclick="moveHotelImage('${cityId}',${i},${k},-1)">▶</button>
+                  <button title="عقب‌تر" onclick="moveHotelImage('${cityId}',${i},${k},1)">◀</button>
+                  <button class="x" title="حذف" onclick="delHotelImage('${cityId}',${i},${k})">✕</button>
+                </div>
+              </div>`).join('')}
+            <label class="gal-add">＋<span>افزودن تصویر</span>
+              <input type="file" accept="image/*" multiple hidden onchange="addHotelImages('${cityId}',${i},this)">
+            </label>
+          </div>
+        </div>
+        <div>
+          <div class="field-label">🗺️ لینک نشان</div>
+          <input type="text" class="input-full" placeholder="https://nshn.ir/..." value="${escH(h.mapNeshanUrl)}"
+                 oninput="updateHotel('${cityId}',${i},'mapNeshanUrl',this.value)" dir="ltr">
+        </div>
+        <div>
+          <div class="field-label">🌍 لینک گوگل مپ</div>
+          <input type="text" class="input-full" placeholder="https://maps.google.com/..." value="${escH(h.mapGoogleUrl)}"
+                 oninput="updateHotel('${cityId}',${i},'mapGoogleUrl',this.value)" dir="ltr">
+        </div>
+      </div>
+      <div class="hotel-phones-section">
+        <div class="hotel-phones-title">📞 شماره‌های تماس</div>
+        <div id="hotel-phones-${cityId}-${i}"></div>
+        <button class="add-row-btn" style="margin-top:6px" onclick="addHotelPhone('${cityId}',${i})">+ افزودن شماره</button>
+      </div>
+      </div>
+    </div>`).join('');
+  if(open>=0&&hotels[open]) renderHotelPhones(cityId,open);
+}
+
+function renderHotelPhones(cityId,hotelIdx){
+  const el=document.getElementById(`hotel-phones-${cityId}-${hotelIdx}`);
+  if(!el) return;
+  const phones=hotelState[cityId][hotelIdx].contacts;
+  el.innerHTML=phones.map((p,pi)=>`
+    <div class="phone-row">
+      ${photoCell('h:'+cityId+':'+hotelIdx+':'+pi,p)}
+      <input type="text" class="input-role" style="flex:1" placeholder="نقش" value="${escH(p.role)}"
+             oninput="updateHotelPhone('${cityId}',${hotelIdx},${pi},'role',this.value)">
+      <input type="tel" class="input-phone" value="${escH(p.phone)}" placeholder="07..."
+             dir="ltr" oninput="updateHotelPhone('${cityId}',${hotelIdx},${pi},'phone',this.value)">
+      <select style="border:1px solid var(--border-s);border-radius:8px;padding:9px 8px;font-family:var(--font);font-size:12px;background:var(--bg)"
+              onchange="updateHotelPhone('${cityId}',${hotelIdx},${pi},'countryCode',this.value)">
+        <option value="964" ${p.countryCode==='964'?'selected':''}>عراق 964</option>
+        <option value="98"  ${p.countryCode==='98' ?'selected':''}>ایران 98</option>
+      </select>
+      <button class="del-btn" onclick="deleteHotelPhone('${cityId}',${hotelIdx},${pi})">🗑</button>
+    </div>`).join('')||`<div class="empty-msg" style="padding:4px 0">شماره‌ای ثبت نشده</div>`;
+}
+
+function updateHotel(cityId,idx,field,val){
+  hotelState[cityId][idx][field]=val;
+  if(field==='name'){
+    const el=document.getElementById(`hn-${cityId}-${idx}`);
+    if(el) el.textContent=val||'هتل جدید';
+    const row=document.getElementById(`hotel-entry-${cityId}-${idx}`);
+    if(row) row.dataset.name=val;
+  }
+}
+function toggleHotel(cityId,i){
+  hotelOpen[cityId]=hotelOpen[cityId]===i?-1:i;
+  renderHotels(cityId);
+  if(hotelOpen[cityId]===i) setTimeout(()=>document.getElementById(`hotel-entry-${cityId}-${i}`)?.scrollIntoView({behavior:'smooth',block:'nearest'}),30);
+}
+function moveHotel(cityId,i,d){
+  const a=hotelState[cityId],j=i+d;
+  if(j<0||j>=a.length) return;
+  [a[i],a[j]]=[a[j],a[i]];
+  if(hotelOpen[cityId]===i) hotelOpen[cityId]=j; else if(hotelOpen[cityId]===j) hotelOpen[cityId]=i;
+  renderHotels(cityId);
+}
+function filterHotels(cityId,q){
+  q=q.trim();
+  document.querySelectorAll(`#hotels-${cityId} .hotel-entry`).forEach(e=>e.classList.toggle('hide',!!q&&!(e.dataset.name||'').includes(q)));
+}
+function addHotel(cityId){
+  hotelState[cityId].push({id:'hotel-'+cityId+'-'+Date.now(),name:'',nameEn:'',code:'',address:'',addressAr:'',imgs:[],mapNeshanUrl:'',mapGoogleUrl:'',contacts:[]});
+  const idx=hotelState[cityId].length-1;
+  hotelOpen[cityId]=idx;
+  renderHotels(cityId);
+  setTimeout(()=>{
+    const row=document.getElementById(`hotel-entry-${cityId}-${idx}`);
+    if(row){row.scrollIntoView({behavior:'smooth',block:'start'});row.querySelector('.hotel-fields input')?.focus();}
+  },60);
+}
+function deleteHotel(cityId,idx){
+  if(!confirm('این هتل حذف شود؟')) return;
+  hotelState[cityId].splice(idx,1);
+  if(hotelOpen[cityId]===idx) hotelOpen[cityId]=-1; else if(hotelOpen[cityId]>idx) hotelOpen[cityId]--;
+  renderHotels(cityId);
+}
+function addHotelPhone(cityId,hi){hotelState[cityId][hi].contacts.push({role:'',phone:'',countryCode:'964'});renderHotelPhones(cityId,hi);}
+function deleteHotelPhone(cityId,hi,pi){hotelState[cityId][hi].contacts.splice(pi,1);renderHotelPhones(cityId,hi);}
+function updateHotelPhone(cityId,hi,pi,field,val){hotelState[cityId][hi].contacts[pi][field]=val;}
+
+/* ══════════════════════════════════════════
+   OUTPUT
+══════════════════════════════════════════ */
+function qq(s){return JSON.stringify(s||'');}
+function escH(s){return(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+
+const DEFAULT_SITE={
+  appTitle:'راهنمای کاروان عراق',
+  appSubtitle:'ستادها، درمانگاه‌ها و شماره‌های تماس',
+  iconName:'کاروان عراق',
+  footer:[
+    {type:'heading',text:'✦ بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيم ✦'},
+    {type:'bold',text:'هزینه استفاده از این برنامه'},
+    {type:'text',text:'صلواتی نثار روح پاک شهدا و درگذشتگان 🌹'},
+    {type:'divider',text:''},
+    {type:'text',text:'طراحی و برنامه‌نویسی: **محمد میراحمدیان**\nاگر این برنامه برایتان مفید بود،'},
+    {type:'bold',text:'پدرم را هم در دعایتان یاد کنید 🤲'}
+  ]
+};
+const DEFAULT_CITY={najaf:'نجف اشرف',karbala:'کربلای معلی',kadhimiya:'کاظمین',samarra:'سامراء'};
+const DEFAULT_ARABIC={samarra:'سامراء · مرقد امام علی النقی الهادی (ع) و امام حسن عسکری (ع)'};
+const SECTION_LABEL={hq:'ستاد',clinic:'درمانگاه',consulate:'کنسولگری'};
+let siteState={}, groupMeta={}, cityMeta={};
+
+function contactsData(key){
+  return state[key].filter(c=>c.phone.trim()).map(c=>{
+    const o={role:c.role||'',phone:c.phone.trim(),name:c.name&&c.name.trim()?c.name.trim():null,countryCode:c.countryCode||'964'};
+    {const ph=c.photo||(BUILD_PENDING&&c.photoData)||'';if(ph) o.photo=ph;}
+    return o;
+  });
+}
+function sectionData(key){
+  if(!mapState[key]) return null;
+  const m=mapState[key], cs=contactsData(key);
+  if(![m.title,m.address,m.neshanUrl,m.googleUrl].some(x=>(x||'').trim()) && !cs.length) return null;
+  const [city,sec]=key.split('-');
+  const o={title:m.title.trim()||(SECTION_LABEL[sec]+' '+(cityMeta[city].name.trim()||DEFAULT_CITY[city]))};
+  if(m.address.trim()) o.address=m.address.trim();
+  o.mapNeshanUrl=m.neshanUrl.trim();
+  o.mapGoogleUrl=m.googleUrl.trim();
+  o.contacts=cs;
+  return o;
+}
+function hotelsData(cityId){
+  return (hotelState[cityId]||[]).filter(h=>h.name.trim()).map(h=>({
+    id:h.id,name:h.name,nameEn:h.nameEn,...((h.code||'').trim()?{code:toEnA(h.code).trim()}:{}),address:h.address,...((h.addressAr||'').trim()?{addressAr:h.addressAr.trim()}:{}),
+    cardImage:h.imgs.map(imgSrc).find(Boolean)||'',
+    images:h.imgs.map(imgSrc).filter(Boolean),
+    mapNeshanUrl:h.mapNeshanUrl,mapGoogleUrl:h.mapGoogleUrl,...(h.hidden?{hidden:true}:{}),...(h.geoOk?{geoOk:true}:{}),
+    contacts:h.contacts.filter(c=>c.phone.trim()).map(c=>{
+      const o={role:c.role||'',phone:c.phone.trim(),name:c.name&&c.name.trim()?c.name.trim():null,countryCode:c.countryCode||'964'};
+      {const ph=c.photo||(BUILD_PENDING&&c.photoData)||'';if(ph) o.photo=ph;}
+      return o;
+    })
+  }));
+}
+let BUILD_PENDING=false;
+/* pending=true: تصاویر هنوز آپلودنشده هم (برای پیش‌نمایش) لحاظ می‌شوند */
+function imgSrc(i){return i.path||(BUILD_PENDING&&i.data)||'';}
+function buildData(pending){
+  BUILD_PENDING=!!pending;
+  const D={
+    site:{
+      appTitle:siteState.appTitle.trim()||DEFAULT_SITE.appTitle,
+      appSubtitle:siteState.appSubtitle.trim(),
+      iconName:siteState.iconName.trim()||DEFAULT_SITE.iconName,
+      footer:siteState.footer.filter(b=>b.type==='divider'||(b.text||'').trim()).map(b=>({type:b.type,text:b.type==='divider'?'':b.text.trim()})),
+      ...siteBannerOut(),
+      ...siteIconOut(),
+      ...layoutOut(),
+      ...noticesOut(),
+      ...rateOut()
+    },
+    insurance:{title:groupMeta.insurance.title.trim()||'نماینده بیمه معلم – تمام شهرها',contacts:contactsData('insurance')},
+    transport:{title:groupMeta.transport.title.trim()||'ناظر نقل شرکت‌های عراقی',contacts:contactsData('transport')},
+    ...emergOut(),
+    ...flightOut(),
+    food:getFoodData(),
+    besat:getBesatData(),
+    guide:getGuideData(),
+    ...zyOut(),
+    cities:ALL_CITIES.map(id=>({
+      id,
+      name:cityMeta[id].name.trim()||DEFAULT_CITY[id],
+      arabic:cityMeta[id].arabic.trim(),
+      icon:'🕌',
+      ...(cityMeta[id].hidden?{hidden:true}:{}),
+      ...cityMapData(id),
+      ...((cityMeta[id].heroImage||(BUILD_PENDING&&cityMeta[id].heroData))?{heroImage:cityMeta[id].heroImage||cityMeta[id].heroData,heroFocus:{x:cityMeta[id].fx,y:cityMeta[id].fy}}:{}),
+      ...hqBannerOut(id),
+      hotels:hotelsData(id),
+      hq:sectionData(id+'-hq'),
+      clinic:sectionData(id+'-clinic'),
+      consulate:sectionData(id+'-consulate'),
+      places:placesData(id)
+    }))
+  };
+  BUILD_PENDING=false;
+  return D;
+}
+
+function buildOutput(){
+  const D=buildData(false);
+  return`/**
+ * =====================================================
+ *  فایل داده‌های راهنمای کاروان عراق
+ * =====================================================
+ */
+
+const CARAVAN_DATA = ${JSON.stringify(D,null,2)};
+`;
+}
+
+/* ══════════════════════════════════════════
+   SITE TEXTS / FOOTER / CITY META EDITORS
+══════════════════════════════════════════ */
+function renderSiteFields(){
+  document.getElementById('site-title-fields').innerHTML=`
+    <div class="field"><div class="field-label">عنوان برنامه</div>
+      <input type="text" class="input-full" value="${escH(siteState.appTitle)}" oninput="siteState.appTitle=this.value"></div>
+    <div class="field"><div class="field-label">زیرعنوان</div>
+      <input type="text" class="input-full" value="${escH(siteState.appSubtitle)}" oninput="siteState.appSubtitle=this.value"></div>
+    <div class="field"><div class="field-label">📱 نام زیر آیکون روی گوشی (کوتاه باشد؛ حداکثر حدود ۱۲ حرف)</div>
+      <input type="text" class="input-full" maxlength="30" value="${escH(siteState.iconName)}" oninput="siteState.iconName=this.value;iconNameHint(this);renderIconEditor()">
+      <div class="empty-msg" id="iconNameHint" style="padding:6px 0 0"></div></div>`;
+  iconNameHint(document.querySelector('#site-title-fields input[maxlength]'));
+}
+function iconNameHint(inp){
+  const n=[...inp.value.trim()].length, el=document.getElementById('iconNameHint');
+  el.textContent=n>12?`⚠️ ${n} حرف — ممکن است زیر آیکون کامل دیده نشود و با «...» کوتاه شود`
+    :'گوشی‌هایی که برنامه را قبلاً نصب کرده‌اند: اندروید معمولاً تا یکی دو روز بعد خودش نام را عوض می‌کند؛ آیفون فقط اگر برنامه را حذف و دوباره نصب کنند.';
+}
+function renderFooterEditor(){
+  const el=document.getElementById('footer-editor');
+  const opt=(v,l,cur)=>`<option value="${v}" ${cur===v?'selected':''}>${l}</option>`;
+  el.innerHTML=siteState.footer.map((b,i)=>`
+    <div class="footer-row">
+      <select onchange="setFooterType(${i},this.value)">
+        ${opt('heading','عنوان بزرگ',b.type)}${opt('bold','متن پررنگ',b.type)}${opt('text','متن معمولی',b.type)}${opt('divider','خط جداکننده',b.type)}
+      </select>
+      ${b.type==='divider'?'<div class="footer-div-prev">———</div>':`<textarea rows="2" oninput="siteState.footer[${i}].text=this.value">${escH(b.text)}</textarea>`}
+      <div class="footer-btns">
+        <button onclick="moveFooter(${i},-1)" title="بالا">▲</button>
+        <button onclick="moveFooter(${i},1)" title="پایین">▼</button>
+        <button class="del" onclick="delFooter(${i})" title="حذف">🗑</button>
+      </div>
+    </div>`).join('')||'<div class="empty-msg">متنی وجود ندارد (صفحه درباره برنامه خالی می‌ماند)</div>';
+}
+function setFooterType(i,t){siteState.footer[i].type=t;renderFooterEditor();}
+function addFooter(type){siteState.footer.push({type,text:''});renderFooterEditor();
+  const ta=document.querySelectorAll('#footer-editor textarea');if(ta.length&&type!=='divider')ta[ta.length-1].focus();}
+function moveFooter(i,d){const j=i+d;if(j<0||j>=siteState.footer.length)return;
+  [siteState.footer[i],siteState.footer[j]]=[siteState.footer[j],siteState.footer[i]];renderFooterEditor();}
+function delFooter(i){if(!confirm('این خط حذف شود؟'))return;siteState.footer.splice(i,1);renderFooterEditor();}
+
+function renderGroupMeta(key){
+  document.getElementById('meta-'+key).innerHTML=`
+    <div class="field"><div class="field-label">🏷️ عنوان کارت</div>
+      <input type="text" class="input-full" value="${escH(groupMeta[key].title)}" oninput="groupMeta['${key}'].title=this.value"></div>`;
+}
+function renderCityMeta(id){
+  document.getElementById('citymeta-'+id).innerHTML=`
+  <div class="sec-card open">
+    <div class="sec-card-head no-toggle">
+      <div class="sec-head-icon ico-gen">🏙️</div>
+      <div class="sec-head-info"><div class="sec-head-title">نام، عکس، نقشه و بنر شهر</div><div class="sec-head-sub">عنوان بالای صفحه شهر، عکس پس‌زمینه، نقشه شهر و بنر ستاد</div></div>
+    </div>
+    <div class="sec-body" style="display:block">
+      <div class="field" data-perm="city.${id}.info">
+        <label class="fchk" style="padding:0">
+          <input type="checkbox" ${cityMeta[id].hidden?'':'checked'} onchange="cityMeta['${id}'].hidden=!this.checked;renderCityMeta('${id}')">
+          <b>${cityMeta[id].hidden?'⛔ این شهر فعلاً برای کاربران پنهان است (فقط شما در پیش‌نمایش می‌بینید)':'✅ این شهر برای کاربران نمایش داده می‌شود'}</b>
+        </label>
+      </div>
+      <div class="field" data-perm="city.${id}.info"><div class="field-label">نام فارسی</div>
+        <input type="text" class="input-full" value="${escH(cityMeta[id].name)}" oninput="cityMeta['${id}'].name=this.value"></div>
+      <div class="field" data-perm="city.${id}.info"><div class="field-label">نام عربی · نام حرم (با نقطه وسط «·» جدا کنید)</div>
+        <input type="text" class="input-full" value="${escH(cityMeta[id].arabic)}" oninput="cityMeta['${id}'].arabic=this.value"></div>
+      <div class="field" data-perm="city.${id}.info">
+        <div class="field-label">🖼️ عکس پس‌زمینه عنوان شهر (مثلاً عکس حرم) — برنامه خودش متناسب با هر صفحه برش می‌دهد</div>
+        ${heroPickerHTML(id)}
+      </div>
+      <div class="field" data-perm="city.${id}.map">
+        <div class="field-label">🗺️ نقشه شهر (فایل PDF نقشه رسمی یا عکس) — کاربر آن را با دو انگشت بزرگ‌نمایی می‌کند</div>
+        ${mapPickerHTML(id)}
+      </div>
+      <div class="field" data-perm="city.${id}.hqBanner">
+        <div class="field-label">🏢 بنر ستاد این شهر (مثلاً بنر «ستاد کربلای معلی») — بالای کارت ستاد نمایش داده می‌شود</div>
+        ${hqBannerPickerHTML(id)}
+      </div>
+    </div>
+  </div>`;
+}
+
+function heroSrc(id){return cityMeta[id].heroData||cityMeta[id].heroPreview||cityMeta[id].heroImage||'';}
+function heroPickerHTML(id){
+  const m=cityMeta[id],src=heroSrc(id);
+  const picker=`<label>${src?'🔄 تغییر عکس':'📷 انتخاب عکس'}<input type="file" accept="image/*" hidden onchange="pickHero('${id}',this)"></label>`;
+  if(!src) return `<div class="hero-pick"><div class="hero-btns">${picker}</div></div>`;
+  return `<div class="hero-pick">
+    <div class="empty-msg" style="padding:0">۱) روی مهم‌ترین قسمت عکس (مثلاً گنبد) بزنید تا برنامه هنگام برش، آن را نگه دارد:</div>
+    <div class="hero-focus-wrap" onclick="setHeroFocus(event,'${id}')">
+      <img src="${escH(src)}" alt=""><div class="hero-dot" style="left:${m.fx}%;top:${m.fy}%"></div>
+    </div>
+    <div class="empty-msg" style="padding:0">۲) پیش‌نمایش آنچه کاربر می‌بیند:</div>
+    <div class="hero-prev" style="background-image:url('${escH(src)}');background-position:${m.fx}% ${m.fy}%"><span>${escH(m.name||'')}</span></div>
+    <div class="hero-btns">${picker}<label style="border-color:rgba(231,76,60,.4);color:var(--red);background:var(--red-bg)" onclick="clearHero('${id}')">🗑 حذف عکس</label></div>
+  </div>`;
+}
+async function pickHero(id,input){
+  const f=input.files&&input.files[0];
+  if(!f) return;
+  try{
+    const m=cityMeta[id];
+    m.heroData=await resizeMax(f,1400);
+    m.fx=50;m.fy=40;
+    renderCityMeta(id);
+    showToast('عکس انتخاب شد — برای ثبت، «انتشار» را بزنید');
+  }catch(e){showToast('❌ '+e.message);}
+}
+function setHeroFocus(e,id){
+  const r=e.currentTarget.getBoundingClientRect();
+  cityMeta[id].fx=Math.round(Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100)));
+  cityMeta[id].fy=Math.round(Math.min(100,Math.max(0,(e.clientY-r.top)/r.height*100)));
+  renderCityMeta(id);
+}
+function clearHero(id){
+  const m=cityMeta[id];
+  delete m.heroData;delete m.heroPreview;m.heroImage='';
+  renderCityMeta(id);
+}
+
+/* اضطراری (کارت «🆘 بسته نجات»): فایل data.js برای وقتی که «انتشار» کار نکند و برنامه‌نویس بخواهد دستی در GitHub بگذارد */
+function downloadDataJs(){
+  const url=URL.createObjectURL(new Blob([buildOutput()],{type:'text/javascript;charset=utf-8'}));
+  const a=Object.assign(document.createElement('a'),{href:url,download:'data.js'});
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),60000);
+  showToast('فایل data.js دانلود شد');
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+/* ══════════════════════════════════════════
+   GITHUB PUBLISH + ENCRYPTED TOKEN
+══════════════════════════════════════════ */
+const onPages = location.hostname.endsWith('.github.io');
+const GH = {
+  owner: onPages ? location.hostname.split('.')[0] : 'mirahmadian',
+  repo:  onPages ? (location.pathname.split('/')[1] || 'iraq-guide') : 'iraq-guide'
+};
+const TOKEN_KEY = 'caravan-admin-token';
+const KEY_FILE  = 'admin-key.json';
+let ghToken = null;
+try {
+  ghToken = sessionStorage.getItem(TOKEN_KEY);
+  if (!ghToken) {
+    ghToken = localStorage.getItem(TOKEN_KEY);
+    if (ghToken) sessionStorage.setItem(TOKEN_KEY, ghToken);
+  }
+  localStorage.removeItem(TOKEN_KEY);
+} catch(e) {}
+
+const b64 = u8 => { let s=''; u8.forEach(b=>s+=String.fromCharCode(b)); return btoa(s); };
+const unb64 = t => Uint8Array.from(atob(t), c=>c.charCodeAt(0));
+
+async function deriveKey(pass, salt) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:250000, hash:'SHA-256'}, base,
+    {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+}
+async function encryptToken(token, pass) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await deriveKey(pass, salt);
+  const data = new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, new TextEncoder().encode(token)));
+  return JSON.stringify({v:1, salt:b64(salt), iv:b64(iv), data:b64(data)});
+}
+async function decryptToken(blob, pass) {
+  const key = await deriveKey(pass, unb64(blob.salt));
+  const out = await crypto.subtle.decrypt({name:'AES-GCM', iv:unb64(blob.iv)}, key, unb64(blob.data));
+  return new TextDecoder().decode(out);
+}
+
+function parseAdminDataJs(text) {
+  const start = text.indexOf('{');
+  if (start < 0 || !/const\s+CARAVAN_DATA\s*=/.test(text.slice(0, start))) throw new Error('فایل اطلاعات معتبر نیست.');
+  let depth = 0, end = -1, quoted = null, escaped = false;
+  for (let i = start; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (escaped) escaped = false;
+      else if (c === '\\') escaped = true;
+      else if (c === quoted) quoted = null;
+      continue;
+    }
+    if (c === '"' || c === "'" || c === '`') { quoted = c; continue; }
+    if (c === '{') depth++;
+    else if (c === '}' && --depth === 0) { end = i + 1; break; }
+  }
+  if (end < 0) throw new Error('فایل اطلاعات ناقص است.');
+  try { return JSON.parse(text.slice(start, end)); } catch(e) { throw new Error('فایل اطلاعات قابل خواندن نیست.'); }
+}
+
+async function gh(path, token, opts = {}) {
+  return fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}${path}`, {
+    ...opts,
+    headers: {
+      'Authorization': 'Bearer ' + token,
+      'Accept': 'application/vnd.github+json',
+      ...(opts.headers || {})
+    }
+  });
+}
+async function verifyToken(token) {
+  const r = await gh('', token);
+  if (r.status === 401) throw new Error('توکن نامعتبر است.');
+  if (r.status === 404) throw new Error('توکن به مخزن iraq-guide دسترسی ندارد.');
+  if (!r.ok) throw new Error('خطا در ارتباط با گیتهاب (' + r.status + ')');
+  const j = await r.json();
+  if (!j.permissions || !j.permissions.push) throw new Error('توکن اجازه نوشتن ندارد. Contents را روی Read and write بگذارید.');
+}
+async function putFile(path, text, message, token, rawB64) {
+  if (STAFF) {
+    if (!rawB64) throw new Error('این کار فقط برای مدیر اصلی است.');
+    return staffApi('/staff/file', { path, b64: rawB64 });
+  }
+  let sha;
+  const cur = await gh('/contents/' + path + '?t=' + Date.now(), token, {cache:'no-store'});
+  if (cur.ok) sha = (await cur.json()).sha;
+  const r = await gh('/contents/' + path, token, {
+    method: 'PUT',
+    body: JSON.stringify({ message, content: rawB64 || b64(new TextEncoder().encode(text)), ...(sha ? {sha} : {}) })
+  });
+  if (!r.ok) throw new Error('انتشار ناموفق بود (' + r.status + ')');
+  return r.json();
+}
+
+/* ══════════════════════════════════════════
+   همیشه با آخرین نسخه منتشرشده کار کن
+   (جلوگیری از اینکه انتشار از روی نسخه قدیمی، تغییرات قبلی را پاک کند)
+══════════════════════════════════════════ */
+let dataSha = null;
+async function fetchLatestData(token) {
+  if (STAFF) {
+    const j = await staffApi('/staff/data');
+    return { sha: j.sha, data: parseAdminDataJs(j.text) };
+  }
+  const r = await gh('/contents/data.js?ref=main&t=' + Date.now(), token, {cache:'no-store'});
+  if (!r.ok) throw new Error('(' + r.status + ')');
+  const j = await r.json();
+  const text = new TextDecoder().decode(unb64(j.content.replace(/\s/g, '')));
+  return { sha: j.sha, data: parseAdminDataJs(text) };
+}
+async function syncLatestData() {
+  lockShow('lockLoading');
+  document.querySelector('#lockLoading p').textContent = 'در حال دریافت آخرین نسخه اطلاعات...';
+  try {
+    const { sha, data } = await fetchLatestData(ghToken);
+    if (!STAFF) ownerRegister();
+    dataSha = sha;
+    if (JSON.stringify(data) !== LOADED_DATA_JSON && !sessionStorage.getItem('admin-fresh-reloaded')) {
+      sessionStorage.setItem('admin-fresh-data', JSON.stringify(data));
+      sessionStorage.setItem('admin-fresh-reloaded', '1');
+      location.reload();
+      return;
+    }
+    sessionStorage.removeItem('admin-fresh-reloaded');
+  } catch(e) {
+    showToast('⚠️ آخرین نسخه اطلاعات دریافت نشد — اینترنت را بررسی و صفحه را تازه کنید');
+  }
+  lockHide();
+}
+
+function lockShow(which) {
+  ['lockLoading','lockUnlock','lockSetup','lockStaff','lockForgot','lockChange'].forEach(id => document.getElementById(id).style.display = id === which ? 'block' : 'none');
+  document.getElementById('lockOverlay').classList.add('show');
+}
+function showSetup() { lockShow('lockSetup'); }
+function lockHide() { document.getElementById('lockOverlay').classList.remove('show'); }
+
+async function authInit() {
+  if (ghToken) { if (STAFF) staffLogout(); syncLatestData(); return; }
+  if (STAFF) { staffResume(); return; }
+  lockShow('lockLoading');
+  try {
+    const r = await fetch(KEY_FILE + '?t=' + Date.now(), {cache:'no-store'});
+    lockShow(r.ok ? 'lockUnlock' : 'lockSetup');
+  } catch(e) { lockShow('lockSetup'); }
+}
+
+async function doUnlock() {
+  const err = document.getElementById('unlockErr');
+  err.textContent = '';
+  const pass = document.getElementById('unlockPass').value;
+  if (!pass) return;
+  try {
+    const blob = await (await fetch(KEY_FILE + '?t=' + Date.now(), {cache:'no-store'})).json();
+    let token;
+    try { token = await decryptToken(blob, pass); } catch(e) { throw new Error('رمز اشتباه است.'); }
+    await verifyToken(token);
+    ghToken = token;
+    try { sessionStorage.setItem(TOKEN_KEY, token); localStorage.removeItem(TOKEN_KEY); } catch(e) {}
+    teamHandoff();
+    showToast('وارد شدید ✅');
+    syncLatestData();
+    csBadge();
+  } catch(e) { err.textContent = e.message; }
+}
+
+async function doSetup() {
+  const err = document.getElementById('setupErr');
+  err.textContent = '';
+  const token = document.getElementById('setupToken').value.trim();
+  const pass = document.getElementById('setupPass').value;
+  if (!token) { err.textContent = 'توکن را وارد کنید.'; return; }
+  if (pass.length < 8) { err.textContent = 'رمز حداقل ۸ حرف باشد.'; return; }
+  try {
+    await verifyToken(token);
+    await putFile(KEY_FILE, await encryptToken(token, pass), 'Update admin key', token);
+    ghToken = token;
+    try { sessionStorage.setItem(TOKEN_KEY, token); localStorage.removeItem(TOKEN_KEY); } catch(e) {}
+    lockHide();
+    showToast('تنظیم شد ✅');
+  } catch(e) { err.textContent = e.message; }
+}
+
+/* ورود مستقیم به «سامانه پایش خدمات» از تب تازه: کلید GitHub فقط در همین تب است، پس یک کد یک‌بارمصرف ۱۰ دقیقه‌ای
+   از سرور تیم گرفته و در # لینک گذاشته می‌شود (هر ۸ دقیقه و بعد از هر بار زدن، کد تازه) */
+const TEAM_GO = 'https://hamyar-team.hamyar-karevan.workers.dev/go/team-owner';
+async function teamHandoff() {
+  const a = document.getElementById('team-owner-link'); if (!a) return;
+  a.href = TEAM_GO; if (!ghToken) return;
+  try {
+    const r = await fetch('https://hamyar-team.hamyar-karevan.workers.dev/api/owner-handoff', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify({ gh: ghToken }) });
+    const j = await r.json(); if (r.ok && j.code) a.href = TEAM_GO + '#owner=' + j.code;
+  } catch(e) {}
+}
+if (ghToken) setTimeout(teamHandoff, 0);
+setInterval(teamHandoff, 8 * 60e3);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && ghToken) teamHandoff(); });
+
+function forgetDevice() {
+  if (!confirm('از این دستگاه خارج می‌شوید؟ دفعه بعد باید رمز را وارد کنید.')) return;
+  try { sessionStorage.removeItem(TOKEN_KEY); localStorage.removeItem(TOKEN_KEY); } catch(e) {}
+  ghToken = null;
+  staffLogout();
+  document.getElementById('unlockPass').value = '';
+  authInit();
+}
+
+/* نام برنامه در manifest.json (نام زیر آیکون) — فقط اگر عوض شده باشد ذخیره می‌شود */
+async function updateManifest(token) {
+  const r = await gh('/contents/manifest.json?ref=main&t=' + Date.now(), token, {cache:'no-store'});
+  if (!r.ok) return;
+  const m = JSON.parse(new TextDecoder().decode(unb64((await r.json()).content.replace(/\s/g, ''))));
+  const name = siteState.appTitle.trim() || DEFAULT_SITE.appTitle;
+  const short = siteState.iconName.trim() || DEFAULT_SITE.iconName;
+  const icons = iconManifestList();
+  if (m.name === name && m.short_name === short && JSON.stringify(m.icons) === JSON.stringify(icons)) return;
+  m.name = name; m.short_name = short; m.icons = icons;
+  await putFile('manifest.json', JSON.stringify(m, null, 2) + '\n', 'Update app name/icon from admin panel', token);
+}
+
+async function publishData() {
+  if (STAFF) { staffPublish(); return; }
+  if (!ghToken) { authInit(); return; }
+  const btn = document.getElementById('pubBtn');
+  btn.disabled = true; btn.textContent = '... در حال انتشار';
+  try {
+    if (dataSha) {
+      const cur = await gh('/contents/data.js?ref=main&t=' + Date.now(), ghToken, {cache:'no-store'});
+      if (cur.ok && (await cur.json()).sha !== dataSha) {
+        if (confirm('از زمانی که این صفحه را باز کرده‌اید، تغییرات دیگری (از تب یا دستگاه دیگر) منتشر شده است.\nاگر الان منتشر کنید، آن تغییرات پاک می‌شود.\n\nصفحه تازه شود تا آخرین نسخه بیاید؟\n(تغییرات منتشرنشده همین صفحه از بین می‌رود)')) location.reload();
+        return;
+      }
+    }
+    btn.textContent = '... آپلود تصاویر';
+    await uploadPendingPhotos(ghToken);
+    btn.textContent = '... در حال انتشار';
+    const out = buildOutput();
+    const res = await putFile('data.js', out, 'Update data.js from admin panel', ghToken);
+    if (res && res.content) dataSha = res.content.sha;
+    await updateManifest(ghToken);
+    adminDirty=false;
+    showToast('ذخیره شد ✅ — سایت در حال به‌روزرسانی است');
+    if (typeof hsugAfterPublish === 'function') hsugAfterPublish();
+    watchDeploy(out);
+  } catch(e) {
+    showToast('❌ ' + e.message);
+  } finally {
+    btn.disabled = false; btn.innerHTML = PUB_HTML;
+  }
+}
+
+/* دسته‌های داخل تب عمومی */
+function showGrp(g){
+  if(g==='news'&&!baleData&&typeof baleLoad==='function') setTimeout(baleLoad,0);
+  document.querySelectorAll('#tab-general [data-grp]').forEach(el=>el.classList.toggle('grp-on',el.dataset.grp===g));
+  document.querySelectorAll('.grp-bar button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));
+  try{sessionStorage.setItem('admin-grp',g)}catch(e){}
+}
+
+/* ══════════════════════════════════════════
+   DEPLOY STATUS — بعد از انتشار، data.js روی خود سایت را چک می‌کند
+   تا وقتی دقیقاً همان نسخه منتشرشده بیاید (یعنی گیت‌هاب ساختن سایت را تمام کرده)
+══════════════════════════════════════════ */
+let deployGen = 0;
+function deployBar(html, kind) {
+  let el = document.getElementById('deployBar');
+  if (!el) {
+    el = document.createElement('div'); el.id = 'deployBar';
+    el.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:560px;margin:0 auto;padding:12px 14px;border-radius:14px;font-size:14px;line-height:1.8;box-shadow:0 6px 24px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center';
+    document.body.appendChild(el);
+  }
+  const c = { wait: ['#FFF8E1', '#7A5A00', '#E0B84B'], ok: ['#E6F4EC', '#0E5A44', '#0E5A44'], warn: ['#FDECEA', '#8A1C14', '#E0897F'] }[kind];
+  el.style.background = c[0]; el.style.color = c[1]; el.style.border = '1px solid ' + c[2];
+  el.innerHTML = '<div style="flex:1">' + html + '</div><button onclick="this.parentNode.remove()" style="border:none;background:none;font-size:20px;cursor:pointer;color:inherit" aria-label="بستن">×</button>';
+}
+async function watchDeploy(published) {
+  const gen = ++deployGen, t0 = Date.now(), want = published.trim();
+  const fmt = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60).toLocaleString('fa') + ':' + String(s % 60).padStart(2, '0').replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]); };
+  while (gen === deployGen) {
+    const el = Date.now() - t0;
+    try {
+      const r = await fetch(new URL('data.js', location.href).href + '?deploy=' + Date.now(), { cache: 'no-store' });
+      if (r.ok && (await r.text()).trim() === want) {
+        if (gen === deployGen) deployBar('<b>✅ روی سایت منتشر شد</b> (' + fmt(Date.now() - t0) + ')<br>کاربران با بستن و باز کردن دوباره برنامه، تغییرات را می‌بینند.', 'ok');
+        return;
+      }
+    } catch (e) {}
+    if (gen !== deployGen) return;
+    if (el > 30 * 60000) { deployBar('<b>⚠️ به‌روزرسانی سایت خیلی طول کشید</b><br>تغییرات ذخیره شده‌اند. چند دقیقه دیگر برنامه را باز کنید و ببینید؛ اگر نیامد، یک بار دیگر «انتشار» را بزنید.', 'warn'); return; }
+    deployBar('<b>⏳ در حال به‌روزرسانی سایت…</b> ' + fmt(el) + '<br>' + (el > 6 * 60000
+      ? 'بیشتر از معمول طول کشیده؛ گاهی گیت‌هاب کند است. صبر کنید.'
+      : 'معمولاً ۱ تا ۳ دقیقه. می‌توانید این صفحه را ببندید؛ به‌روزرسانی ادامه پیدا می‌کند.'), 'wait');
+    await new Promise(r => setTimeout(r, 10000));
+  }
+}
+
+/* ══════════════════════════════════════════
+   INIT
+══════════════════════════════════════════ */
+function init(){
+  SECTIONS.forEach(key=>{
+    state[key]=getInitialContacts(key).map(c=>({...c}));
+    renderSection(key);
+  });
+  MAP_SECTIONS.forEach(key=>{
+    mapState[key]=getInitialMapUrls(key);
+    renderMapFields(key);
+  });
+  initHotels();
+  const st=CARAVAN_DATA.site||{};
+  siteState={
+    appTitle:st.appTitle||DEFAULT_SITE.appTitle,
+    appSubtitle:st.appSubtitle!==undefined?st.appSubtitle:DEFAULT_SITE.appSubtitle,
+    iconName:st.iconName||DEFAULT_SITE.iconName,
+    footer:(st.footer&&st.footer.length?st.footer:DEFAULT_SITE.footer).map(b=>({...b}))
+  };
+  groupMeta={
+    insurance:{title:CARAVAN_DATA.insurance?.title||''},
+    transport:{title:CARAVAN_DATA.transport?.title||''}
+  };
+  ALL_CITIES.forEach(id=>{
+    const c=CARAVAN_DATA.cities.find(x=>x.id===id)||{};
+    cityMeta[id]={name:c.name||DEFAULT_CITY[id],arabic:c.arabic||DEFAULT_ARABIC[id]||'',heroImage:c.heroImage||'',fx:c.heroFocus?.x??50,fy:c.heroFocus?.y??40,
+      hidden:c.id?!!c.hidden:true,map:c.map||null};
+    renderCityMeta(id);
+  });
+  renderSiteFields();renderFooterEditor();
+  renderGroupMeta('insurance');renderGroupMeta('transport');
+  initFood();
+  initPlaces();
+  initBanners();
+  initIcon();
+  initBesat();
+  initGuide();
+  initLayout();
+  initEmerg();
+  initFlightAdmin();
+  initZyarat();
+  setTimeout(() => { if (typeof csBadge === 'function') csBadge(); }, 1500);
+  initNotices();
+  showGrp((()=>{try{return sessionStorage.getItem('admin-grp')}catch(e){}})()||'news');
+  initRate();
+  fitTabsBar();
+}
+
+function fitTabsBar(){}
+/* منوی کناری: عنوان بخش فعال در نوار بالا، جمع/باز شدن (به خاطر سپرده می‌شود) و کشوی موبایل */
+const PUB_HTML = document.getElementById('pubBtn').innerHTML;
+function sideTitle(btn){
+  const t=document.getElementById('tbTitle'); if(!t||!btn) return;
+  const sv=btn.querySelector('svg'), nl=btn.querySelector('.nl');
+  t.innerHTML=(sv?sv.outerHTML:'')+'<span></span>'; t.lastChild.textContent=nl?nl.textContent:btn.textContent.trim();
+}
+function sideCollapse(){
+  const m=document.body.classList.toggle('side-mini');
+  try{localStorage.setItem('admin-side-mini',m?'1':'')}catch(e){}
+}
+function sideOpen(on){ document.body.classList.toggle('side-open',!!on); }
+try{ if(localStorage.getItem('admin-side-mini')) document.body.classList.add('side-mini'); }catch(e){}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') sideOpen(false); });
+sideTitle(document.querySelector('.tab-btn.active'));
+
+/* ══════════════════════════════════════════
+   LIVE PREVIEW (پیش‌نمایش بدون انتشار)
+   پیش‌نویس در مرورگر ذخیره می‌شود و تب پیش‌نمایش خودکار تازه می‌شود
+══════════════════════════════════════════ */
+let adminReady=false, draftTimer=null;
+function saveDraft(){
+  if(!adminReady) return;
+  try{ localStorage.setItem('caravan-draft',JSON.stringify(buildData(true))); }
+  catch(e){ try{ localStorage.setItem('caravan-draft',JSON.stringify(buildData(false))); }catch(e2){} }
+}
+function queueDraft(){ clearTimeout(draftTimer); draftTimer=setTimeout(saveDraft,900); }
+['input','change','click'].forEach(ev=>document.addEventListener(ev,queueDraft,true));
+/* تغییر منتشرنشده: با هر ویرایش در محتوای پنل روشن و بعد از انتشار موفق خاموش می‌شود */
+let adminDirty=false;
+['input','change'].forEach(ev=>document.addEventListener(ev,e=>{ if(adminReady && !e.target.closest('.topbar,.lock-overlay,#lockOverlay')) adminDirty=true; },true));
+function leaveAdmin(){
+  return !adminDirty || confirm('تغییراتی دارید که هنوز منتشر نشده‌اند و با خروج از پنل از بین می‌روند.\n\nبدون انتشار به برنامه برمی‌گردید؟');
+}
+function openPreview(){
+  saveDraft();
+  window.open('index.html?preview=1','caravan-preview');
+}
+
+init();
+adminReady=true;
+authInit();
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "name": "همیار کاروان",
+  "short_name": "همیار کاروان",
+  "description": "ستادها، درمانگاه‌ها و شماره‌های تماس کاروان‌های ایرانی در عراق",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF6EE",
+  "theme_color": "#FAF6EE",
+  "orientation": "portrait",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icons/i192-1793836944392.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/i512-1793836944392.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/mask-1793836944392.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
